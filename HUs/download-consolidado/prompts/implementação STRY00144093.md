@@ -487,7 +487,8 @@ Skill: acceptance-validation
     -> nao sao necessarios outros filtros, apenas o de data.  
 - O comportamento visual da ação de download enquanto não existir backend ? 
     -> apenas mostre um toast notification avisando que o download sera feito assim que o backend for implementado. 
-    
+
 Não considero necessário interromper A2 por causa dessas questões. Algumas poderão ser resolvidas pela investigação dos padrões existentes; as demais deverão ser apresentadas como decisões pendentes em A3.
 
-Minha recomendação para agora: execute os prompts da seção 3 para consolidar A1 e, em seguida, o prompt da seção 4 para realizar A2. Quando o Copilot produzir o diagnóstico técnico, envie-o para mim. Poderemos revisar juntos a investigação antes de autorizar o planejamento arquitetural, ajustando o prompt de A3 às descobertas reais do repositório.
+Minha recomendação para agora: execute os prompts da seção 3 para consolidar A1 e, em seguida, o prompt da seção 4 para realizar A2. Quando o Copilot produzir o diagnóstico técnico, envie-o para mim. Poderemos revisar juntos a investigação antes de autorizar o planejamento arquitetural, ajustando o prompt de A3 às descobertas reais do repositório.you
+s
