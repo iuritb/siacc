@@ -1,1 +1,457 @@
 tree /F /A > estrutura-backend.txt
+
+
+____________________________________________
+
+
+Listagem de caminhos de pasta
+O n·mero de sÚrie do volume Ú A80F-30CF
+C:.
+|   .gitignore
+|   anotacoes.txt
+|   batch-remessa.drawio-002-.png
+|   batch-remessa.drawio.png
+|   estrutura-backend.txt
+|   LoteCOBR.drawio.png
+|   pom.xml
+|   README.md
+|   
++---.github
+|       copilot-instructions.md
+|       
++---.idea
+|       .gitignore
+|       compiler.xml
+|       encodings.xml
+|       jarRepositories.xml
+|       misc.xml
+|       vcs.xml
+|       workspace.xml
+|       
++---arquivos de teste
+|       SIACC.XPTO.COBR-CANCELAR.remessa
+|       SIACC.XPTO.COBR.remessa
+|       SIACC.XPTO.COBV_REC  - ERRO JORNADA 4.remessa
+|       SIACC.XPTO.COBV_REC - TESTE JORNADA 4.remessa
+|       SIACC.XPTO.COB_COBV.remessa
+|       SIACC.XPTO.COB_REC - ERRO JORNADA 3.remessa
+|       SIACC.XPTO.COB_REC - TESTE JORNADA 3.remessa
+|       SIACC.XPTO.CONVENIO-1556-CANCELADO.remessa
+|       SIACC.XPTO.CONVENIO-99X-Invalido.remessa
+|       SIACC.XPTO.CONVENIO-NAO EXISTE.remessa
+|       SIACC.XPTO.INVALIDO.remessa
+|       SIACC.XPTO.REC-1046.remessa
+|       SIACC.XPTO.REC-CANCELAR - INVALIDO.remessa
+|       SIACC.XPTO.REC-CANCELAR.remessa
+|       SIACC.XPTO.REC.remessa
+|       SIACC.XPTO.SOLICREC-CANCELAR.remessa
+|       SIACC.XPTO.SOLICREC-REC - ERRO.remessa
+|       SIACC.XPTO.SOLICREC-REC.remessa
+|       SIACC.XPTO.SOLICREC.remessa
+|       
++---ObjectStore
+|   \---ShadowNoFileLockStore
+|       \---defaultStore
+|           \---StateManager
+|               \---BasicAction
+|                   \---TwoPhaseCoordinator
+|                       \---AtomicAction
+|                               0_ffff0a6f1974_d020_68fa81e2_1b4
+|                               0_ffffc0a8000a_ccb7_69a6d81b_8b
+|                               
++---src
+|   +---main
+|   |   +---java
+|   |   |   \---br
+|   |   |       \---gov
+|   |   |           \---caixa
+|   |   |               \---siacc
+|   |   |                   \---pix
+|   |   |                       |   Application.java
+|   |   |                       |   
+|   |   |                       +---adapters
+|   |   |                       |   \---repository
+|   |   |                       |           RemessaRepositoryImpl.java
+|   |   |                       |           
+|   |   |                       +---batch
+|   |   |                       |       GeradorLoteCobRBatch.java
+|   |   |                       |       GeradorRelatorioRemessaConsolidadoBatch.java
+|   |   |                       |       GeradorRemessaBatch.java
+|   |   |                       |       
+|   |   |                       +---client
+|   |   |                       |       CobrancaClient.java
+|   |   |                       |       ControleRequiscaoClient.java
+|   |   |                       |       ConvenioClient.java
+|   |   |                       |       InformacoesCorporativasClient.java
+|   |   |                       |       RecorrenciaClient.java
+|   |   |                       |       SispxClient.java
+|   |   |                       |       
+|   |   |                       +---domain
+|   |   |                       |   +---enums
+|   |   |                       |   |       EnumMetodoItemRemessa.java
+|   |   |                       |   |       EnumSituacaoItemRemessa.java
+|   |   |                       |   |       EnumSituacaoRemessa.java
+|   |   |                       |   |       EnumTipoItemRemessa.java
+|   |   |                       |   |       
+|   |   |                       |   \---model
+|   |   |                       |           EvolucaoSituacaoRemessa.java
+|   |   |                       |           EvolucaoSituacaoRemessaId.java
+|   |   |                       |           IntegracaoItemRemessa.java
+|   |   |                       |           IntegracaoItemRemessaId.java
+|   |   |                       |           ItemRemessa.java
+|   |   |                       |           MetodoItemRemessa.java
+|   |   |                       |           OcorrenciaItemRemessa.java
+|   |   |                       |           OcorrenciaItemRemessaId.java
+|   |   |                       |           Remessa.java
+|   |   |                       |           TipoArquivoRemessa.java
+|   |   |                       |           TransmissaoRemessa.java
+|   |   |                       |           
+|   |   |                       +---dto
+|   |   |                       |       ArquivoRemessaDTO.java
+|   |   |                       |       ArquivoReservadoResult.java
+|   |   |                       |       BeanDTO.java
+|   |   |                       |       CalendarioDTO.java
+|   |   |                       |       CodigoErroDTO.java
+|   |   |                       |       ConsolidadoConsultaDTO.java
+|   |   |                       |       ConsultaCobrancaAnaliticoResponseDTO.java
+|   |   |                       |       ConsultaDTO.java
+|   |   |                       |       ConsultaRecorrenciaAnaliticoResponseDTO.java
+|   |   |                       |       ConteudoArquivoConsolidadoDTO.java
+|   |   |                       |       ConteudoRequisicaoDTO.java
+|   |   |                       |       DetalhamentoLoteCobrDTO.java
+|   |   |                       |       DetalheArquivoConsolidadoDTO.java
+|   |   |                       |       IConsultaAnaliticoResponseDTO.java
+|   |   |                       |       IsbpRetornoDTO.java
+|   |   |                       |       LocationDTO.java
+|   |   |                       |       LoteCobrDTO.java
+|   |   |                       |       LoteCobrNovoDTO.java
+|   |   |                       |       PaginacaoConsultaDTO.java
+|   |   |                       |       PaginacaoRetornoDTO.java
+|   |   |                       |       ParametrosCancelamentoLoteCobrDTO.java
+|   |   |                       |       ParametrosConsultaLotesCobrDTO.java
+|   |   |                       |       ParametrosRetornoLotesCobrDTO.java
+|   |   |                       |       Problema.java
+|   |   |                       |       RecordDTO.java
+|   |   |                       |       RequisicaoConsultaLotesCobrDTO.java
+|   |   |                       |       RequisicaoDetalhamentoLotesCobrDTO.java
+|   |   |                       |       RequisicaoDTO.java
+|   |   |                       |       RequisicaoRetentativaLoteCobrDTO.java
+|   |   |                       |       RequisisaoInclusaoLoteCobrDTO.java
+|   |   |                       |       RespostaDetalhamentoLoteCobrDTO.java
+|   |   |                       |       ResultadoProcessamentoConsolidadoDTO.java
+|   |   |                       |       RetornoConsultaLotesCobrDTO.java
+|   |   |                       |       RetornoLoteCobrDTO.java
+|   |   |                       |       RetornoTxIdDTO.java
+|   |   |                       |       ValidateItemRemessaDTO.java
+|   |   |                       |       ValidateItemRemessaExceptionDTO.java
+|   |   |                       |       ValidateRemessaDTO.java
+|   |   |                       |       Violacao.java
+|   |   |                       |       
+|   |   |                       +---enums
+|   |   |                       |       EnumRepasseOperacoes.java
+|   |   |                       |       EnumSituacaoLote.java
+|   |   |                       |       EnumSituacaoValidacao.java
+|   |   |                       |       EnumStatusAtualizacaoConsolidado.java
+|   |   |                       |       EnumTipoCobranca.java
+|   |   |                       |       EnumTipoLote.java
+|   |   |                       |       EnumTipoRegistro.java
+|   |   |                       |       
+|   |   |                       +---exception
+|   |   |                       |       ProblemaException.java
+|   |   |                       |       
+|   |   |                       +---filter
+|   |   |                       |       AuthenticationFailedExceptionMapper.java
+|   |   |                       |       ForbiddenExceptionMapper.java
+|   |   |                       |       GeneralExceptionMapper.java
+|   |   |                       |       TraillingSlashClientRequestFilter.java
+|   |   |                       |       UnauthorizedExceptionMapper.java
+|   |   |                       |       
+|   |   |                       +---handler
+|   |   |                       |       ContaHandler.java
+|   |   |                       |       ConvenioHandler.java
+|   |   |                       |       CustomParserFactory.java
+|   |   |                       |       DateHandler.java
+|   |   |                       |       DateParserHandler.java
+|   |   |                       |       DateTimeParserHandler.java
+|   |   |                       |       ErrorHandler.java
+|   |   |                       |       ExpirationHandler.java
+|   |   |                       |       IspbHandler.java
+|   |   |                       |       ListHandler.java
+|   |   |                       |       MapParserHandler.java
+|   |   |                       |       NullHandler.java
+|   |   |                       |       NumericOptionalHandler.java
+|   |   |                       |       PaddingHandler.java
+|   |   |                       |       PermissiveErrorHandler.java
+|   |   |                       |       ReplaceHandler.java
+|   |   |                       |       SequencialHandler.java
+|   |   |                       |       TipoInscricaoDescricaoHandler.java
+|   |   |                       |       TipoInscricaoHandler.java
+|   |   |                       |       ValueHandler.java
+|   |   |                       |       
+|   |   |                       +---health
+|   |   |                       |       HealthGeradorRemessa.java
+|   |   |                       |       
+|   |   |                       +---helper
+|   |   |                       |       CustomHeaderProvider.java
+|   |   |                       |       
+|   |   |                       +---ports
+|   |   |                       |   \---repository
+|   |   |                       |           RemessaRepository.java
+|   |   |                       |           
+|   |   |                       +---processor
+|   |   |                       |       CustomProcessorInterface.java
+|   |   |                       |       ProcessorCob.java
+|   |   |                       |       ProcessorCobR.java
+|   |   |                       |       ProcessorCobRComplemento.java
+|   |   |                       |       ProcessorCobV.java
+|   |   |                       |       ProcessorCobVComplemento.java
+|   |   |                       |       ProcessorFooter.java
+|   |   |                       |       ProcessorHeader.java
+|   |   |                       |       ProcessorHeader150.java
+|   |   |                       |       ProcessorHeader750.java
+|   |   |                       |       ProcessorRec.java
+|   |   |                       |       ProcessorRec150.java
+|   |   |                       |       ProcessorRec750.java
+|   |   |                       |       ProcessorSolicRec.java
+|   |   |                       |       
+|   |   |                       +---properties
+|   |   |                       |       ControleProperties.java
+|   |   |                       |       ProjectConfigProperties.java
+|   |   |                       |       
+|   |   |                       +---resource
+|   |   |                       |       GeradorRemessaResource.java
+|   |   |                       |       LoteCobrResource.java
+|   |   |                       |       LoteResource.java
+|   |   |                       |       RemessaResource.java
+|   |   |                       |       
+|   |   |                       +---service
+|   |   |                       |   |   ArquivoService.java
+|   |   |                       |   |   BeanService.java
+|   |   |                       |   |   ConsultarCobrancaRecorrenciaRecorrenciaConsolidadoService.java
+|   |   |                       |   |   ControleRequisicaoService.java
+|   |   |                       |   |   ControleService.java
+|   |   |                       |   |   ConveniosElegiveisConsolidadoService.java
+|   |   |                       |   |   DatasProcessamentoConsolidado.java
+|   |   |                       |   |   EncapsulamentoSispx.java
+|   |   |                       |   |   FiltrarRetornoConsultaAtualizacaoConsolidado.java
+|   |   |                       |   |   GeradorArquivoConsolidado.java
+|   |   |                       |   |   GeradorRelatorioRemessaConsolidadoService.java
+|   |   |                       |   |   GeradorRemessaService.java
+|   |   |                       |   |   GravadorControleScriptConsolidado.java
+|   |   |                       |   |   GravadorRemessaService.java
+|   |   |                       |   |   GravadorRetornoConsolidado.java
+|   |   |                       |   |   InformacoesCorporativasService.java
+|   |   |                       |   |   IntegracaoService.java
+|   |   |                       |   |   LoteCobrService.java
+|   |   |                       |   |   OcorrenciaService.java
+|   |   |                       |   |   PrapararRetornoProcessamentoConsolidado.java
+|   |   |                       |   |   ProcessadorRemessaService.java
+|   |   |                       |   |   ProcessarConteudoArquivoRetorno.java
+|   |   |                       |   |   ProcessarControleRelatorioRemessaConsolidadoService.java
+|   |   |                       |   |   ProcessarItemRemessaConsolidadoService.java
+|   |   |                       |   |   RepositorioConsolidadoService.java
+|   |   |                       |   |   ValidacaoProcessoConsolidado.java
+|   |   |                       |   |   
+|   |   |                       |   \---remessa
+|   |   |                       |           PegaArquivosRemessa.java
+|   |   |                       |           
+|   |   |                       +---util
+|   |   |                       |       DateTimeUtil.java
+|   |   |                       |       TupleUtil.java
+|   |   |                       |       
+|   |   |                       +---utils
+|   |   |                       |       StringUtil.java
+|   |   |                       |       ValidadorDeAgendamento.java
+|   |   |                       |       VerificadorDeAmbiente.java
+|   |   |                       |       
+|   |   |                       \---validator
+|   |   |                               ContaValidator.java
+|   |   |                               ConvenioValidator.java
+|   |   |                               CpfCnpjValidator.java
+|   |   |                               DateValidator.java
+|   |   |                               EmptyValidator.java
+|   |   |                               InvalidRequiredValidator.java
+|   |   |                               ListValidator.java
+|   |   |                               NumericValidator.java
+|   |   |                               RequiredValidator.java
+|   |   |                               TextValidator.java
+|   |   |                               
+|   |   \---resources
+|   |       |   application.properties
+|   |       |   beanio_map_cnab.xml
+|   |       |   beanio_map_cnab150.xml
+|   |       |   beanio_map_cnab750.xml
+|   |       |   template.script
+|   |       |   
+|   |       +---cnab150
+|   |       |       cobr.xml
+|   |       |       error.xml
+|   |       |       footer.xml
+|   |       |       header.xml
+|   |       |       rec.xml
+|   |       |       solicrec.xml
+|   |       |       
+|   |       +---cnab750
+|   |       |       cob.xml
+|   |       |       cobr.xml
+|   |       |       cobv.xml
+|   |       |       controle.xml
+|   |       |       error.xml
+|   |       |       footer.xml
+|   |       |       header.xml
+|   |       |       rec.xml
+|   |       |       solicrec.xml
+|   |       |       
+|   |       \---META-INF
+|   |           \---resources
+|   |               |   diagram.xml
+|   |               |   exampleMap.xml
+|   |               |   index.html
+|   |               |   lotecobr.json
+|   |               |   NSGD.json
+|   |               |   viewer-static.min.js
+|   |               |   webhookNotificacao.json
+|   |               |   
+|   |               \---admin-ui
+|   |                       header.png
+|   |                       
+|   \---test
+|       \---java
+|           \---br
+|               \---gov
+|                   \---caixa
+|                       \---siacc
+|                           \---pix
+|                               |   ApplicationTest.java
+|                               |   
+|                               +---batch
+|                               |       GeradorLoteCobRBatchTest.java
+|                               |       GeradorRelatorioRemessaConsolidadoBatchTest.java
+|                               |       GeradorRemessaBatchTest.java
+|                               |       
+|                               +---client
+|                               |       CobrancaClientTest.java
+|                               |       ControleRequiscaoClientTest.java
+|                               |       ConvenioClientTest.java
+|                               |       RecorrenciaClientTest.java
+|                               |       
+|                               +---dto
+|                               |       ConsultaRecorrenciaAnaliticoResponseDTOTest.java
+|                               |       ConteudoArquivoConsolidadoDTOTest.java
+|                               |       
+|                               +---enums
+|                               |       EnumStatusAtualizacaoConsolidadoTest.java
+|                               |       EnumTipoRegistroTest.java
+|                               |       
+|                               +---filter
+|                               |       TraillingSlashClientRequestFilterTest.java
+|                               |       
+|                               +---handler
+|                               |       ContaHandlerTest.java
+|                               |       ConvenioHandlerTest.java
+|                               |       CustomParserFactoryTest.java
+|                               |       DateHandlerTest.java
+|                               |       DateParserHandlerTest.java
+|                               |       DateTimeParserHandlerTest.java
+|                               |       ErrorHandlerTest.java
+|                               |       ExpirationHandlerTest.java
+|                               |       IspbHandlerTest.java
+|                               |       ListHandlerTest.java
+|                               |       MapParserHandlerTest.java
+|                               |       NullHandlerTest.java
+|                               |       NumericOptionalHandlerTest.java
+|                               |       PaddingHandlerTest.java
+|                               |       PermissiveErrorHandlerTest.java
+|                               |       ReplaceHandlerTest.java
+|                               |       SequencialHandlerTest.java
+|                               |       TipoInscricaoDescricaoHandlerTest.java
+|                               |       TipoInscricaoHandlerTest.java
+|                               |       ValueHandlerTest.java
+|                               |       
+|                               +---health
+|                               |       HealthGeradorRemessaTest.java
+|                               |       
+|                               +---helper
+|                               |       CustomHeaderProviderTest.java
+|                               |       
+|                               +---processor
+|                               |       ProcessorCobRComplementoTest.java
+|                               |       ProcessorCobRTest.java
+|                               |       ProcessorCobTest.java
+|                               |       ProcessorCobVComplementoTest.java
+|                               |       ProcessorCobVTest.java
+|                               |       ProcessorFooterTest.java
+|                               |       ProcessorHeader150Test.java
+|                               |       ProcessorHeaderTest.java
+|                               |       ProcessorRec150Test.java
+|                               |       ProcessorRecTest.java
+|                               |       ProcessorSolicRecTest.java
+|                               |       
+|                               +---resource
+|                               |       GeradorRemessaResourceTest.java
+|                               |       LoteCobrResourceTest.java
+|                               |       LoteResourceTest.java
+|                               |       RemessaResourceTest.java
+|                               |       
+|                               +---service
+|                               |   |   ArquivoServiceTest.java
+|                               |   |   BeanServiceMapTest.java
+|                               |   |   BeanServiceTest.java
+|                               |   |   ConsultarCobrancaRecorrenciaRecorrenciaConsolidadoServiceTest.java
+|                               |   |   ControleRequisicaoServiceTest.java
+|                               |   |   ControleServiceTest.java
+|                               |   |   ConveniosElegiveisConsolidadoServiceTest.java
+|                               |   |   DatasProcessamentoConsolidadoTest.java
+|                               |   |   GeradorArquivoConsolidadoTest.java
+|                               |   |   GeradorRelatorioRemessaConsolidadoServiceTest.java
+|                               |   |   GeradorRemessaServiceTest.java
+|                               |   |   GravadorControleScriptConsolidadoTest.java
+|                               |   |   GravadorRemessaServiceTest.java
+|                               |   |   GravadorRetornoConsolidadoTest.java
+|                               |   |   GravarArquivoConsolidadoTest.java
+|                               |   |   IntegracaoServiceTest.java
+|                               |   |   LoteCobrServiceTest.java
+|                               |   |   OcorrenciaServiceTest.java
+|                               |   |   PrapararRetornoProcessamentoConsolidadoTest.java
+|                               |   |   ProcessadorRemessaServiceDependenciaTest.java
+|                               |   |   ProcessadorRemessaServiceTest.java
+|                               |   |   ProcessarConteudoArquivoRetornoTest.java
+|                               |   |   ProcessarControleRelatorioRemessaConsolidadoServiceTest.java
+|                               |   |   ProcessarItemRemessaConsolidadoServiceTest.java
+|                               |   |   RepositorioConsolidadoServiceTest.java
+|                               |   |   ValidacaoProcessoConsolidadoTest.java
+|                               |   |   ValidarRetornoConsultaAtualizacaoConsolidadoTest.java
+|                               |   |   
+|                               |   \---remessa
+|                               |           PegaArquivosRemessaTest.java
+|                               |           
+|                               +---util
+|                               |       DateTimeUtilTest.java
+|                               |       TupleUtilTest.java
+|                               |       
+|                               +---utils
+|                               |       StringUtilTest.java
+|                               |       ValidadorDeAgendamentoTest.java
+|                               |       VerificadorDeAmbienteTest.java
+|                               |       
+|                               \---validator
+|                                       ContaValidatorTest.java
+|                                       ConvenioValidatorTest.java
+|                                       CpfCnpjValidatorTest.java
+|                                       DateValidatorTest.java
+|                                       EmptyValidatorTest.java
+|                                       InvalidRequiredValidatorTest.java
+|                                       ListValidatorTest.java
+|                                       NumericValidatorTest.java
+|                                       RequiredValidatorTest.java
+|                                       TextValidatorTest.java
+|                                       
+\---tmp
+    \---remessa
+            teste10316810122915733803.txt
+            teste15173801714725614688.txt
+            teste18276516700038564150.txt
+            teste5667375104742966184.txt
+            teste7574027920556248763.txt
+            teste7830255886985228211.txt
+            
