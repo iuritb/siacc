@@ -1,0 +1,459 @@
+Listagem de caminhos de pasta
+O n·mero de sÚrie do volume Ú A80F-30CF
+C:.
+|   .gitignore
+|   estrutura-SIACC-pixautomatico-suporte.txt
+|   pom.xml
+|   README.md
+|   
++---.idea
+|       .gitignore
+|       compiler.xml
+|       encodings.xml
+|       jarRepositories.xml
+|       misc.xml
+|       vcs.xml
+|       workspace.xml
+|       
+\---src
+    +---main
+    |   +---java
+    |   |   \---br
+    |   |       \---gov
+    |   |           \---caixa
+    |   |               \---siacc
+    |   |                   \---pix
+    |   |                       \---suporte
+    |   |                           |   Application.java
+    |   |                           |   
+    |   |                           +---annotation
+    |   |                           |       RequestInterceptor.java
+    |   |                           |       
+    |   |                           +---client
+    |   |                           |   |   AuditoriaClientService.java
+    |   |                           |   |   ConvenioClientService.java
+    |   |                           |   |   DictClient.java
+    |   |                           |   |   MatrizAcessoClient.java
+    |   |                           |   |   MonitorClientService.java
+    |   |                           |   |   NsgdClient.java
+    |   |                           |   |   NsgdZosClient.java
+    |   |                           |   |   ParametrosClientService.java
+    |   |                           |   |   SiaccGerenciadorArquivosClient.java
+    |   |                           |   |   SicliClient.java
+    |   |                           |   |   SicowClient.java
+    |   |                           |   |   SiicoInfoPrivadasClient.java
+    |   |                           |   |   SiicoInfoPublicasClient.java
+    |   |                           |   |   SiicoInfoPublicasService.java
+    |   |                           |   |   SimuladorClientService.java
+    |   |                           |   |   SwaggerClient.java
+    |   |                           |   |   TarifaApiClient.java
+    |   |                           |   |   
+    |   |                           |   \---dto
+    |   |                           |       |   AgenteDevedorDTO.java
+    |   |                           |       |   AgentePagadorDTO.java
+    |   |                           |       |   AgenteRecebedorDTO.java
+    |   |                           |       |   AplicacaoDTO.java
+    |   |                           |       |   AplicacaoServicoDTO.java
+    |   |                           |       |   AuditoriaDTO.java
+    |   |                           |       |   BasicDTO.java
+    |   |                           |       |   ContaProdutosNsgdZosDTO.java
+    |   |                           |       |   ContasNsgdDTO.java
+    |   |                           |       |   ContratoServicoDTO.java
+    |   |                           |       |   ConvenioDTO.java
+    |   |                           |       |   DadosBasicosSicliDTO.java
+    |   |                           |       |   DadosGeraisSicliDTO.java
+    |   |                           |       |   DadosSicowDTO.java
+    |   |                           |       |   EstatisticaDict.java
+    |   |                           |       |   FuncionalidadeDTO.java
+    |   |                           |       |   GravaDocumentoDTO.java
+    |   |                           |       |   InformacoesUnidadeDTO.java
+    |   |                           |       |   InformacoesUsuarioSiicoDTO.java
+    |   |                           |       |   LocalizaDocumentoDTO.java
+    |   |                           |       |   ParametrosDTO.java
+    |   |                           |       |   ProcessoDTO.java
+    |   |                           |       |   ResponsavelDTO.java
+    |   |                           |       |   ResponseDTO.java
+    |   |                           |       |   RetornoGravaDocumentoDTO.java
+    |   |                           |       |   RetornoLocalizaDocumentoDTO.java
+    |   |                           |       |   ServicoDTO.java
+    |   |                           |       |   SicliResponseDTO.java
+    |   |                           |       |   TarifaAgendamentoRequest.java
+    |   |                           |       |   TarifaRetentativaRequest.java
+    |   |                           |       |   TipoAcaoDTO.java
+    |   |                           |       |   TipoFrequenciaDTO.java
+    |   |                           |       |   TipoOperacaoDTO.java
+    |   |                           |       |   TokenDTO.java
+    |   |                           |       |   VinculacaoHierarquicaDTO.java
+    |   |                           |       |   WebhookDTO.java
+    |   |                           |       |   
+    |   |                           |       +---SicliDadosGerais
+    |   |                           |       |       Administradores.java
+    |   |                           |       |       CarteiraGRC.java
+    |   |                           |       |       ComposicaoAdministrativa.java
+    |   |                           |       |       ComposicaoSocietaria.java
+    |   |                           |       |       Contratos.java
+    |   |                           |       |       DadosBasicos.java
+    |   |                           |       |       Documentos.java
+    |   |                           |       |       Enderecos.java
+    |   |                           |       |       Extrato.java
+    |   |                           |       |       Faturamento12meses.java
+    |   |                           |       |       FaturamentoAnual.java
+    |   |                           |       |       MeioComunicacao.java
+    |   |                           |       |       Nicho.java
+    |   |                           |       |       Porte.java
+    |   |                           |       |       Proposito.java
+    |   |                           |       |       Regtributario.java
+    |   |                           |       |       Socio.java
+    |   |                           |       |       TempoGeral.java
+    |   |                           |       |       Temporizadores.java
+    |   |                           |       |       Vinculo.java
+    |   |                           |       |       
+    |   |                           |       \---siico
+    |   |                           |               SiicoUnidadesHierarquiaResponse.java
+    |   |                           |               
+    |   |                           +---constants
+    |   |                           |       Constants.java
+    |   |                           |       
+    |   |                           +---dto
+    |   |                           |       AcessoDTO.java
+    |   |                           |       ConteudoRequisicao.java
+    |   |                           |       ConteudoResposta.java
+    |   |                           |       EmailDTO.java
+    |   |                           |       EnvioMensagemFraudeDTO.java
+    |   |                           |       OriginalContent.java
+    |   |                           |       OriginalContentDeserializer.java
+    |   |                           |       OriginalContentSerializer.java
+    |   |                           |       TaskDTO.java
+    |   |                           |       
+    |   |                           +---enums
+    |   |                           |       Active.java
+    |   |                           |       EnumNivelAlcada.java
+    |   |                           |       EnumRequestMethod.java
+    |   |                           |       EnumTipoAcao.java
+    |   |                           |       EnumTipoDocumento.java
+    |   |                           |       EnumTipoFlag.java
+    |   |                           |       EnumTipoFrequencia.java
+    |   |                           |       EnumTipoFuncionalidade.java
+    |   |                           |       EnumTipoInterface.java
+    |   |                           |       EnumTipoOperacao.java
+    |   |                           |       EnumTipoServico.java
+    |   |                           |       EnumTipoSituacaoFraude.java
+    |   |                           |       Environment.java
+    |   |                           |       Operacoes.java
+    |   |                           |       ServiceStatus.java
+    |   |                           |       
+    |   |                           +---exception
+    |   |                           |       ConstraintViolationExceptionMapper.java
+    |   |                           |       SiaccBusinessException.java
+    |   |                           |       SiaccException.java
+    |   |                           |       SiaccForbiddenException.java
+    |   |                           |       SiaccIntegrationException.java
+    |   |                           |       SiaccPersistenceException.java
+    |   |                           |       SiaccServerExceptionMapper.java
+    |   |                           |       SiaccValidationException.java
+    |   |                           |       
+    |   |                           +---filter
+    |   |                           |       AuthenticationClientRequestFilter.java
+    |   |                           |       AuthenticationFailedExceptionMapper.java
+    |   |                           |       CorrelationIdFilter.java
+    |   |                           |       ForbiddenExceptionMapper.java
+    |   |                           |       RequestInterceptor.java
+    |   |                           |       UnauthorizedExceptionMapper.java
+    |   |                           |       UserClientRequestFilter.java
+    |   |                           |       
+    |   |                           +---health
+    |   |                           |   |   HealthAbout.java
+    |   |                           |   |   HealthApp.java
+    |   |                           |   |   HealthBase.java
+    |   |                           |   |   HealthCompactRest.java
+    |   |                           |   |   HealthDependency.java
+    |   |                           |   |   HealthRest.java
+    |   |                           |   |   HealthServerLive.java
+    |   |                           |   |   HealthStatic.java
+    |   |                           |   |   HealthStaticApi.java
+    |   |                           |   |   HealthStaticQ.java
+    |   |                           |   |   
+    |   |                           |   \---dto
+    |   |                           |           HealthCheckDTO.java
+    |   |                           |           HealthDTO.java
+    |   |                           |           HealthStatusDTO.java
+    |   |                           |           
+    |   |                           +---helper
+    |   |                           |       ConteudoRequisicaoParser.java
+    |   |                           |       ConteudoRespostaParser.java
+    |   |                           |       CriticalProperties.java
+    |   |                           |       CronExpression.java
+    |   |                           |       CronUtil.java
+    |   |                           |       CustomHandler.java
+    |   |                           |       CustomHeader.java
+    |   |                           |       Generated.java
+    |   |                           |       MethodDescription.java
+    |   |                           |       OpenAPIFilter.java
+    |   |                           |       Pair.java
+    |   |                           |       ProxyAuthenticator.java
+    |   |                           |       RequestHeaderFactory.java
+    |   |                           |       SavingTrustManager.java
+    |   |                           |       StringUtil.java
+    |   |                           |       
+    |   |                           +---holder
+    |   |                           |       ApiHolder.java
+    |   |                           |       ServiceOperation.java
+    |   |                           |       
+    |   |                           +---interfaces
+    |   |                           |       IEnumTipoFuncionalidade.java
+    |   |                           |       Operacoes.java
+    |   |                           |       
+    |   |                           +---manager
+    |   |                           |       ApiBatchGenericResource.java
+    |   |                           |       ApiResource.java
+    |   |                           |       AuditoriaResource.java
+    |   |                           |       AuthorizationResource.java
+    |   |                           |       LogResource.java
+    |   |                           |       PropertiesResource.java
+    |   |                           |       
+    |   |                           +---metric
+    |   |                           |       ComputarMetricas.java
+    |   |                           |       ComputarMetricasInterceptor.java
+    |   |                           |       Operacao.java
+    |   |                           |       
+    |   |                           +---monitor
+    |   |                           |       DependencyMonitor.java
+    |   |                           |       MonitorResult.java
+    |   |                           |       
+    |   |                           +---parser
+    |   |                           |       PropertyActive.java
+    |   |                           |       PropertyCron.java
+    |   |                           |       PropertyEnvironment.java
+    |   |                           |       
+    |   |                           +---pix
+    |   |                           |   \---enums
+    |   |                           |           EnumNaturezaDevolucao.java
+    |   |                           |           EnumRecCodigoCancelamento.java
+    |   |                           |           EnumRecCodigoRejeicao.java
+    |   |                           |           EnumRecSolicitanteCancelamento.java
+    |   |                           |           EnumRecStatus.java
+    |   |                           |           EnumRecTipoJornada.java
+    |   |                           |           EnumSituacaoStatusDevolucao.java
+    |   |                           |           
+    |   |                           +---resources
+    |   |                           |       ApiResource.java
+    |   |                           |       ApiTesteResource.java
+    |   |                           |       
+    |   |                           +---security
+    |   |                           |       CustomTenantResolver.java
+    |   |                           |       TenantConfig.java
+    |   |                           |       TokenClient.java
+    |   |                           |       TokenServer.java
+    |   |                           |       
+    |   |                           +---service
+    |   |                           |       AuditoriaService.java
+    |   |                           |       BuscaHierarquiaUnidadesService.java
+    |   |                           |       CacheService.java
+    |   |                           |       DependencyMonitorService.java
+    |   |                           |       DictService.java
+    |   |                           |       EmailService.java
+    |   |                           |       FachadaWssgs.java
+    |   |                           |       HealthService.java
+    |   |                           |       MatrizAcessoService.java
+    |   |                           |       NsgdService.java
+    |   |                           |       NsgdZosService.java
+    |   |                           |       OperationStatusService.java
+    |   |                           |       SicliService.java
+    |   |                           |       SicowService.java
+    |   |                           |       TarifaService.java
+    |   |                           |       TaskService.java
+    |   |                           |       
+    |   |                           +---util
+    |   |                           |       CnpjUtils.java
+    |   |                           |       CpfUtils.java
+    |   |                           |       CryptoUtils.java
+    |   |                           |       DateUtils.java
+    |   |                           |       HealthConfig.java
+    |   |                           |       InMemoryConfigSource.java
+    |   |                           |       JsonNodeUtil.java
+    |   |                           |       NumberUtils.java
+    |   |                           |       Property.java
+    |   |                           |       StringUtils.java
+    |   |                           |       SystemMeter.java
+    |   |                           |       SystemProperties.java
+    |   |                           |       TagUtils.java
+    |   |                           |       
+    |   |                           \---validators
+    |   |                                   CheckDateFormat.java
+    |   |                                   CheckDateValidator.java
+    |   |                                   OffsetCNPJValidator.java
+    |   |                                   OffsetDateTimeValidator.java
+    |   |                                   RequestValidator.java
+    |   |                                   ValidarCNPJ.java
+    |   |                                   ValidOffsetDateTime.java
+    |   |                                   
+    |   \---resources
+    |       |   application.properties
+    |       |   
+    |       \---META-INF
+    |           |   beans.xml
+    |           |   
+    |           +---resources
+    |           |   |   agendamento.json
+    |           |   |   api-suporte.png
+    |           |   |   badge-small.png
+    |           |   |   favicon.ico
+    |           |   |   index.html
+    |           |   |   index.js
+    |           |   |   jquery.min.js
+    |           |   |   logo.png
+    |           |   |   
+    |           |   +---admin-ui
+    |           |   |       api-suporte-xs.png
+    |           |   |       badge-small.png
+    |           |   |       favicon-16x16.png
+    |           |   |       favicon-32x32.png
+    |           |   |       header.png
+    |           |   |       header.svg
+    |           |   |       index.css
+    |           |   |       index.html
+    |           |   |       log.bundle-sizes.swagger-ui.txt
+    |           |   |       log.es-bundle-core-sizes.swagger-ui.txt
+    |           |   |       log.es-bundle-sizes.swagger-ui.txt
+    |           |   |       logo.png
+    |           |   |       oauth2-redirect.html
+    |           |   |       swagger-initializer.js
+    |           |   |       swagger-ui-bundle.js
+    |           |   |       swagger-ui-bundle.js.LICENSE.txt
+    |           |   |       swagger-ui-bundle.js.map
+    |           |   |       swagger-ui-es-bundle-core.js
+    |           |   |       swagger-ui-es-bundle-core.js.LICENSE.txt
+    |           |   |       swagger-ui-es-bundle-core.js.map
+    |           |   |       swagger-ui-es-bundle.js
+    |           |   |       swagger-ui-es-bundle.js.LICENSE.txt
+    |           |   |       swagger-ui-es-bundle.js.map
+    |           |   |       swagger-ui-standalone-preset.js
+    |           |   |       swagger-ui-standalone-preset.js.LICENSE.txt
+    |           |   |       swagger-ui-standalone-preset.js.map
+    |           |   |       swagger-ui.css
+    |           |   |       swagger-ui.css.map
+    |           |   |       swagger-ui.js
+    |           |   |       swagger-ui.js.map
+    |           |   |       
+    |           |   \---health-ui
+    |           |           api-suporte-xs.png
+    |           |           badge-small.png
+    |           |           bootstrap.min.css
+    |           |           bootstrap.min.css.map
+    |           |           bootstrap.min.js
+    |           |           bootstrap.min.js.map
+    |           |           caixa.png
+    |           |           caixab.png
+    |           |           favicon.ico
+    |           |           gear.png
+    |           |           healthui.js
+    |           |           index.html
+    |           |           jquery.min.js
+    |           |           logo.png
+    |           |           refresh.png
+    |           |           settings.png
+    |           |           style.css
+    |           |           user.png
+    |           |           
+    |           \---services
+    |                   org.eclipse.microprofile.config.spi.ConfigSource
+    |                   org.eclipse.microprofile.config.spi.Converter
+    |                   
+    \---test
+        \---java
+            \---br
+                \---gov
+                    \---caixa
+                        \---siacc
+                            \---pix
+                                \---suporte
+                                    +---client
+                                    |       DictClientTest.java
+                                    |       MatrizAcessoClientTest.java
+                                    |       NsgdClientTest.java
+                                    |       SiicoInfoPublicasClientTest.java
+                                    |       SiicoInfoPublicasServiceTest.java
+                                    |       
+                                    +---enums
+                                    |       ActiveTest.java
+                                    |       EnumNivelAlcadaTest.java
+                                    |       EnumRequestMethodTest.java
+                                    |       EnumTipoAcaoTest.java
+                                    |       EnumTipoDocumentoTest.java
+                                    |       EnumTipoFlagTest.java
+                                    |       EnumTipoFrequenciaTest.java
+                                    |       EnumTipoFuncionalidadeTest.java
+                                    |       EnumTipoInterfaceTest.java
+                                    |       EnumTipoOperacaoTest.java
+                                    |       EnumTipoServicoTest.java
+                                    |       EnumTipoSituacaoFraudeTest.java
+                                    |       EnvironmentTest.java
+                                    |       OperacoesTest.java
+                                    |       ServiceStatusTest.java
+                                    |       
+                                    +---exception
+                                    |       ConstraintViolationExceptionMapperTest.java
+                                    |       SiaccBusinessExceptionTest.java
+                                    |       SiaccForbiddenExeptionTest.java
+                                    |       SiaccIntegrationExceptionTest.java
+                                    |       SiaccPersistenceExceptionTest.java
+                                    |       SiaccValidationExceptionTest.java
+                                    |       
+                                    +---filter
+                                    |       CorrelationIdFilterTest.java
+                                    |       
+                                    +---health
+                                    |       HealthStaticTest.java
+                                    |       
+                                    +---helper
+                                    |       ConteudoRequisicaoParserTest.java
+                                    |       ConteudoRespostaParserTest.java
+                                    |       CronExpressionTest.java
+                                    |       CronUtilTest.java
+                                    |       CustomHandlerTest.java
+                                    |       CustomHeaderTest.java
+                                    |       MethodDescriptionTest.java
+                                    |       PairTest.java
+                                    |       ProxyAuthenticatorTest.java
+                                    |       SavingTrustManagerTest.java
+                                    |       StringUtilTest.java
+                                    |       
+                                    +---manager
+                                    |       ApiResourceTest.java
+                                    |       
+                                    +---metric
+                                    |       ComputarMetricasInterceptorTest.java
+                                    |       OperacaoTest.java
+                                    |       
+                                    +---parser
+                                    |       PropertyActiveTest.java
+                                    |       PropertyCronTest.java
+                                    |       PropertyEnvironmentTest.java
+                                    |       
+                                    +---security
+                                    |       TokenClientTest.java
+                                    |       
+                                    +---service
+                                    |       ApplicationTest.java
+                                    |       BuscaHierarquiaUnidadesServiceTest.java
+                                    |       DictServiceTest.java
+                                    |       EmailServiceTest.java
+                                    |       FachadaWssgsTest.java
+                                    |       MatrizAcessoServiceTest.java
+                                    |       NsgdServiceTest.java
+                                    |       NsgdZosServiceTest.java
+                                    |       SicliServiceTest.java
+                                    |       SicowServiceTest.java
+                                    |       
+                                    \---util
+                                            CnpjUtilsTest.java
+                                            CpfUtilsTest.java
+                                            CryptoUtilsTest.java
+                                            DateUtilsTest.java
+                                            NumberUtilsTest.java
+                                            PropertyTest.java
+                                            StringUtilsTest.java
+                                            SystemMeterTest.java
+                                            SystemPropertiesTest.java
+                                            TagUtilsTest.java
+                                            
