@@ -1,0 +1,17 @@
+Para gerar a estrutura completa do seu backend e salvar em um arquivo .txt, execute:
+    
+    tree "C:\Users\iurit\code\caixa\siacc\backend" /F /A > "$env:USERPROFILE\Desktop\estrutura-backend.txt"
+
+*O arquivo estrutura-backend.txt será criado na sua Área de Trabalho.
+
+
+Se você já estiver dentro da pasta do projeto, basta executar:
+    
+    tree /F /A > estrutura-backend.txt
+
+*Nesse caso, o arquivo será salvo na própria pasta do projeto.
+
+Parâmetros:
+- /F — inclui todos os arquivos.
+- /A — utiliza caracteres ASCII para representar a estrutura.
+- > — direciona o resultado para um arquivo de texto.
