@@ -1,218 +1,296 @@
 package br.gov.caixa.siacc.pix.service;
 
-import br.gov.caixa.siacc.pix.suporte.db.entity.Convenio;
-import br.gov.caixa.siacc.pix.suporte.db.entity.ItemRemessa;
-import br.gov.caixa.siacc.pix.suporte.db.entity.Remessa;
-import br.gov.caixa.siacc.pix.suporte.db.entity.TipoArquivoRemessa;
-import br.gov.caixa.siacc.pix.suporte.db.entity.ConsolidadoPixAutomatico;
-import br.gov.caixa.siacc.pix.suporte.db.entity.ItemArquivoConsolidado;
-import br.gov.caixa.siacc.pix.suporte.db.entity.ItemArquivoConsolidadoId;
-import br.gov.caixa.siacc.pix.suporte.db.entity.EvolucaoSituacaoConsolidado;
-import br.gov.caixa.siacc.pix.suporte.db.entity.EvolucaoSituacaoConsolidadoId;
-import br.gov.caixa.siacc.pix.suporte.db.entity.TipoSituacaoArquivoConsolidado;
+import jakarta.persistence.EntityManager;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import io.quarkus.arc.Arc;
+import io.quarkus.arc.ArcContainer;
+import io.quarkus.arc.InstanceHandle;
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
+import io.quarkus.hibernate.orm.panache.PanacheQuery;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.MockedStatic;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import br.gov.caixa.siacc.pix.dto.ConteudoArquivoConsolidadoDTO;
 import br.gov.caixa.siacc.pix.dto.DetalheArquivoConsolidadoDTO;
-import br.gov.caixa.siacc.pix.dto.ConsolidadoConsultaDTO;
 import br.gov.caixa.siacc.pix.dto.ResultadoProcessamentoConsolidadoDTO;
+import br.gov.caixa.siacc.pix.suporte.db.entity.ConsolidadoPixAutomatico;
+import br.gov.caixa.siacc.pix.suporte.db.entity.EvolucaoSituacaoConsolidado;
+import br.gov.caixa.siacc.pix.suporte.db.entity.ItemArquivoConsolidado;
+import br.gov.caixa.siacc.pix.suporte.db.entity.ItemRemessa;
+import br.gov.caixa.siacc.pix.suporte.db.entity.TipoArquivoRemessa;
+import br.gov.caixa.siacc.pix.suporte.db.entity.TipoSituacaoArquivoConsolidado;
 import br.gov.caixa.siacc.pix.suporte.exception.SiaccException;
 import br.gov.caixa.siacc.pix.suporte.db.enums.EnumSituacaoRemessa;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
-import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 
-import java.util.List;
-import java.util.LinkedHashMap;
-import java.util.Optional;
-import java.util.Map;
-import java.util.HashMap;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-@Slf4j
-@ApplicationScoped
-public class RepositorioConsolidadoService {
+@ExtendWith(MockitoExtension.class)
+@DisplayName("Persistência dos dados consolidados no repositório")
+class RepositorioConsolidadoServiceTest {
 
-    static final String MSG_SITUACAO_NAO_CADASTRADA = "Situação RETORNADO do consolidado não cadastrada";
-    static final String MSG_DADOS_INVALIDOS = "Dados do consolidado incompatíveis com o banco. Convênio: {}";
-    static final String MSG_ITEM_NAO_ENCONTRADO = "Item de remessa não encontrado para persistir consolidado. Item: {}";
-    static final String MSG_TIPO_NAO_ENCONTRADO = "Tipo de arquivo não encontrado para persistir consolidado. Tipo: {}";
-    static final String MSG_DATA_CONSULTA_NAO_INFORMADA = "Data de consulta dos consolidados não informada";
+    @Mock
+    private EntityManager entityManager;
+    @Mock
+    private ArcContainer container;
+    @Mock
+    private InstanceHandle<EntityManager> handle;
+    @Mock
+    private PanacheQuery<TipoSituacaoArquivoConsolidado> consultaSituacao;
+    private RepositorioConsolidadoService repositorio;
+    private final LocalDateTime dataAtual = LocalDateTime.of(2026, 11, 5, 12, 0);
+    private final TipoArquivoRemessa tipoGerenciado = TipoArquivoRemessa.builder().id(1).build();
+    private final TipoSituacaoArquivoConsolidado situacao = TipoSituacaoArquivoConsolidado.builder()
+            .id(2).nome(EnumSituacaoRemessa.RETORNADO.name()).build();
+    private final ItemRemessa itemGerenciado = ItemRemessa.builder().id(700001L).build();
 
-    @Getter
-    private final EntityManager entityManager;
-
-    @Inject
-    public RepositorioConsolidadoService(
-            EntityManager entityManager){
-        this.entityManager = entityManager;
+    @BeforeEach
+    void preparar() {
+        repositorio = new RepositorioConsolidadoService(entityManager);
     }
 
-    public List<Long> buscarConveniosQueTiveramRemessa() throws RuntimeException{
-        log.info("buscarConveniosQueTiveramRemessa()");
-
-        String query = "SELECT distinct remessa.convenio FROM Remessa remessa WHERE remessa.convenio IS NOT NULL ORDER BY remessa.convenio ASC";
-        return getEntityManager()
-                .createQuery(query, Long.class)
-                .getResultList();
-    }
-
-    public List<Remessa> buscarRemessasConvennio750(Long convenio) throws RuntimeException{
-        log.info("buscarRemessasConvennio750({})", convenio);
-        return Remessa.list(
-                "convenio = ?1 AND situacao = ?2 AND tipoArquivo = ?3",
-                convenio,
-                EnumSituacaoRemessa.RETORNADO,
-                TipoArquivoRemessa.CNAB_750
-        );
-    }
-
-    public List<ItemRemessa> buscarItensRemessaPorRemessa(Long remessa) throws RuntimeException{
-        log.info("buscarItensRemessaPorRemessa({})", remessa);
-        return ItemRemessa.list(
-                "remessa.id = ?1",
-                remessa
-        );
-    }
-
-    public List<ItemArquivoConsolidado> buscarItensArquivoConsolidado(Long idConsolidado) {
-        return ItemArquivoConsolidado.list("consolidado.id = ?1 ORDER BY ordem ASC", idConsolidado);
-    }
-
-    public Convenio buscarConvenioPorConvenio(Long idConvenio) throws RuntimeException{
-        log.info("buscarConvenioPorConvenio({})", idConvenio);
-        Optional<Convenio> convenio =  Convenio.consultarPorIdOptional(idConvenio);
-        return convenio.orElse(null);
-    }
-
-    @Transactional
-    public Map<Long, ConsolidadoPixAutomatico> persistir(
-            Map<Long, ResultadoProcessamentoConsolidadoDTO> processamento, LocalDateTime dataAtual) {
-        Map<Long, ConsolidadoPixAutomatico> consolidados = new LinkedHashMap<>();
-        if (processamento.isEmpty()) {
-            return consolidados;
-        }
-
-        TipoSituacaoArquivoConsolidado situacao = TipoSituacaoArquivoConsolidado
-                .<TipoSituacaoArquivoConsolidado>find("nome = ?1", EnumSituacaoRemessa.RETORNADO.name())
-                .firstResultOptional()
-                .orElseThrow(() -> SiaccException.builder().mensagem(MSG_SITUACAO_NAO_CADASTRADA).build());
-        for (Map.Entry<Long, ResultadoProcessamentoConsolidadoDTO> entrada : processamento.entrySet()) {
-            ResultadoProcessamentoConsolidadoDTO resultado = entrada.getValue();
-            List<DetalheArquivoConsolidadoDTO> detalhes = validarDados(entrada.getKey(), resultado);
-            TipoArquivoRemessa tipoArquivo = TipoArquivoRemessa.findById(resultado.getTipoArquivo().getId());
-            if (tipoArquivo == null) {
-                throw SiaccException.builder()
-                        .mensagem(MSG_TIPO_NAO_ENCONTRADO, resultado.getTipoArquivo().getId()).build();
-            }
-
-            BigDecimal valorTotal = detalhes.stream().map(DetalheArquivoConsolidadoDTO::getValor)
-                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            ConsolidadoPixAutomatico consolidado = ConsolidadoPixAutomatico.builder()
-                    .nome(resultado.getNomeArquivoRetorno())
-                    .dataHoraMovimento(dataAtual).dataHoraGeracao(dataAtual)
-                    .sequencialRetorno(Math.toIntExact(resultado.getSequencialRetorno()))
-                    .quantidadeItens(detalhes.size()).valorTotal(valorTotal)
-                    .nomeArquivoEnvio(resultado.getNomeArquivoControle())
-                    .nomeArquivoResultado(resultado.getNomeArquivoResultadoScript())
-                    .tipoArquivo(tipoArquivo).build();
-            consolidado.persist();
-
-            for (DetalheArquivoConsolidadoDTO detalhe : detalhes) {
-                Long itemId = detalhe.getItemRemessa().getId();
-                ItemRemessa itemGerenciado = ItemRemessa.findById(itemId);
-                if (itemGerenciado == null) {
-                    throw SiaccException.builder().mensagem(MSG_ITEM_NAO_ENCONTRADO, itemId).build();
+    @Test
+    @DisplayName("Deve recarregar item e tipo na transação em vez de persistir associações detached do DTO")
+    void devePersistirComAssociacoesGerenciadas() {
+        var resultado = criarResultado();
+        ItemRemessa itemDetached = resultado.getConteudoArquivoConsolidadoPorConvenio()
+                .get(123L).getDetalhes().get(0).getItemRemessa();
+        try (var panache = mockStatic(PanacheEntityBase.class, CALLS_REAL_METHODS);
+                var arc = mockStatic(Arc.class)) {
+            configurarConsultas(panache);
+            configurarPersistencia(arc);
+            doAnswer(invocacao -> {
+                if (invocacao.getArgument(0) instanceof ConsolidadoPixAutomatico consolidado) {
+                    assertNull(consolidado.getId());
+                    consolidado.setId(41L);
                 }
+                if (invocacao.getArgument(0) instanceof ItemArquivoConsolidado detalhe) {
+                    assertSame(itemGerenciado, detalhe.getItemRemessa());
+                    assertNotSame(itemDetached, detalhe.getItemRemessa());
+                }
+                return null;
+            }).when(entityManager).persist(any());
 
-                ItemArquivoConsolidado.builder()
-                        .id(new ItemArquivoConsolidadoId(itemId, consolidado.getId()))
-                        .itemRemessa(itemGerenciado).consolidado(consolidado)
-                        .ordem(detalhe.getOrdem()).valor(detalhe.getValor())
-                        .conteudoLinha(detalhe.getConteudoLinha()).build().persist();
-            }
+            var consolidados = repositorio.persistir(Map.of(123L, resultado), dataAtual);
 
-            EvolucaoSituacaoConsolidado.builder()
-                    .id(new EvolucaoSituacaoConsolidadoId(consolidado.getId(), dataAtual, situacao.getId()))
-                    .consolidado(consolidado).situacao(situacao).build().persist();
-            resultado.setIdConsolidado(consolidado.getId());
-            consolidados.put(entrada.getKey(), consolidado);
-            log.info("[CONSOLIDADO] Dados persistidos. Convênio: {}, Consolidado: {}",
-                    entrada.getKey(), consolidado.getId());
+            var entidades = ArgumentCaptor.forClass(Object.class);
+            verify(entityManager, times(3)).persist(entidades.capture());
+            ConsolidadoPixAutomatico consolidado = (ConsolidadoPixAutomatico) entidades.getAllValues().get(0);
+            assertEquals(1, consolidados.size());
+            assertSame(consolidado, consolidados.get(123L));
+            ItemArquivoConsolidado detalhe = (ItemArquivoConsolidado) entidades.getAllValues().get(1);
+            EvolucaoSituacaoConsolidado evolucao = (EvolucaoSituacaoConsolidado) entidades.getAllValues().get(2);
+            assertEquals(41L, consolidado.getId());
+            assertEquals("ret123", consolidado.getNome());
+            assertEquals("controle", consolidado.getNomeArquivoEnvio());
+            assertEquals("resultado", consolidado.getNomeArquivoResultado());
+            assertEquals(dataAtual, consolidado.getDataHoraMovimento());
+            assertEquals(dataAtual, consolidado.getDataHoraGeracao());
+            assertEquals(2, consolidado.getSequencialRetorno());
+            assertEquals(1, consolidado.getQuantidadeItens());
+            assertEquals(new BigDecimal("100.50"), consolidado.getValorTotal());
+            assertSame(tipoGerenciado, consolidado.getTipoArquivo());
+            assertEquals(700001L, detalhe.getId().getItemRemessaId());
+            assertEquals(41L, detalhe.getId().getConsolidadoId());
+            assertEquals("LINHA1", detalhe.getConteudoLinha());
+            assertEquals(1, detalhe.getOrdem());
+            assertSame(consolidado, detalhe.getConsolidado());
+            assertSame(consolidado, evolucao.getConsolidado());
+            assertSame(situacao, evolucao.getSituacao());
+            assertEquals(41L, resultado.getIdConsolidado());
+            verify(entityManager, never()).persist(isA(ItemRemessa.class));
+            panache.verify(() -> PanacheEntityBase.find(
+                    "select max(c.id) from ConsolidadoPixAutomatico c"), never());
         }
-        return consolidados;
     }
 
-    //REVISAR O POR QUE DESSE VALIDAR CAMPOS, NÃO VEJO MOTIVO PARA O SIZE MAIOR DE X, MENOR PODE DEIXAR E NULOS TAMBEM
-    private List<DetalheArquivoConsolidadoDTO> validarDados(
-            Long numeroConvenio, ResultadoProcessamentoConsolidadoDTO resultado) {
-        var conteudo = resultado.getConteudoArquivoConsolidadoPorConvenio().get(numeroConvenio);
-        if (conteudo == null || conteudo.getDetalhes() == null /*|| conteudo.getDetalhes().size() > 9999*/
-                || resultado.getTipoArquivo() == null || resultado.getSequencialRetorno() == null
-                || resultado.getSequencialRetorno() < 0 /*|| resultado.getSequencialRetorno() > 99*/) {
-            throw SiaccException.builder().mensagem(MSG_DADOS_INVALIDOS, numeroConvenio).build();
-        }
+    @Test
+    @DisplayName("Deve falhar explicitamente quando o item original não existir mais")
+    void deveRejeitarItemInexistente() {
+        var resultado = criarResultado();
+        try (var panache = mockStatic(PanacheEntityBase.class, CALLS_REAL_METHODS);
+                var arc = mockStatic(Arc.class)) {
+            configurarConsultas(panache);
+            panache.when(() -> PanacheEntityBase.findById(700001L)).thenReturn(null);
+            configurarPersistencia(arc);
 
-        for (DetalheArquivoConsolidadoDTO detalhe : conteudo.getDetalhes()) {
-            if (detalhe == null || detalhe.getItemRemessa() == null || detalhe.getItemRemessa().getId() == null
-                    || detalhe.getValor() == null || detalhe.getOrdem() < 0 /*|| detalhe.getOrdem() > 9999*/) {
-                throw SiaccException.builder().mensagem(MSG_DADOS_INVALIDOS, numeroConvenio).build();
-            }
-        }
+            SiaccException erro = assertThrows(SiaccException.class,
+                    () -> repositorio.persistir(Map.of(123L, resultado), dataAtual));
 
-        return conteudo.getDetalhes();
+            assertTrue(erro.getMessage().contains("700001"));
+            assertNull(resultado.getIdConsolidado());
+            verify(entityManager, times(1)).persist(any());
+        }
     }
 
-    @Transactional
-    public List<ConsolidadoConsultaDTO> buscarConsolidadosPorData(LocalDate dataProcessamento) {
-        if (dataProcessamento == null) {
-            throw SiaccException.builder().mensagem(MSG_DATA_CONSULTA_NAO_INFORMADA).build();
+    @Test
+    @DisplayName("Deve rejeitar tipo de arquivo não cadastrado")
+    void deveRejeitarTipoInexistente() {
+        try (var panache = mockStatic(PanacheEntityBase.class, CALLS_REAL_METHODS)) {
+            configurarConsultas(panache);
+            panache.when(() -> PanacheEntityBase.findById(1)).thenReturn(null);
+
+            assertThrows(SiaccException.class,
+                    () -> repositorio.persistir(Map.of(123L, criarResultado()), dataAtual));
+
+            verifyNoInteractions(entityManager);
         }
+    }
 
-        LocalDateTime inicio = dataProcessamento.atStartOfDay();
-        LocalDateTime fim = dataProcessamento.plusDays(1).atStartOfDay();
+    @Test
+    @DisplayName("Deve exigir a situação RETORNADO cadastrada")
+    void deveRejeitarSituacaoAusente() {
+        try (var panache = mockStatic(PanacheEntityBase.class)) {
+            panache.when(() -> PanacheEntityBase.find("nome = ?1", EnumSituacaoRemessa.RETORNADO.name()))
+                    .thenReturn(consultaSituacao);
+            when(consultaSituacao.firstResultOptional()).thenReturn(Optional.empty());
 
-        List<ConsolidadoPixAutomatico> consolidados = ConsolidadoPixAutomatico.list(
-                "dataHoraGeracao >= ?1 AND dataHoraGeracao < ?2 "
-                        + "AND tipoArquivo.nome IN ?3 ORDER BY dataHoraGeracao DESC, id DESC",
-                inicio, fim, List.of("CNAB-750", "CNAB-150"));
+            assertThrows(SiaccException.class,
+                    () -> repositorio.persistir(Map.of(123L, criarResultado()), dataAtual));
 
-        if (consolidados.isEmpty()) {
-            return List.of();
+            verifyNoInteractions(entityManager);
         }
+    }
 
-        List<Long> ids = consolidados.stream().map(ConsolidadoPixAutomatico::getId).toList();
-        Map<Long, EvolucaoSituacaoConsolidado> situacoesRecentes = new HashMap<>();
+    @Test
+    @DisplayName("Não deve acessar banco para processamento vazio")
+    void deveIgnorarMapaVazio() {
+        assertTrue(repositorio.persistir(Map.of(), dataAtual).isEmpty());
 
-        for (EvolucaoSituacaoConsolidado evolucao : EvolucaoSituacaoConsolidado
-                .<EvolucaoSituacaoConsolidado>list(
-                "consolidado.id IN ?1 ORDER BY id.dataHoraSituacao DESC", ids)) {
-            situacoesRecentes.putIfAbsent(evolucao.getConsolidado().getId(), evolucao);
+        verifyNoInteractions(entityManager);
+    }
+
+    @Test
+    @DisplayName("Deve impedir sequencial negativo")
+    void deveValidarSequencialNegativo() {
+        var resultado = criarResultado();
+        resultado.setSequencialRetorno(-1L);
+        try (var panache = mockStatic(PanacheEntityBase.class, CALLS_REAL_METHODS)) {
+            configurarConsultas(panache);
+
+            assertThrows(SiaccException.class, () -> repositorio.persistir(Map.of(123L, resultado), dataAtual));
+            verifyNoInteractions(entityManager);
         }
+    }
 
-        Map<Long, Long> convenios = new HashMap<>();
+    @Test
+    @DisplayName("Deve propagar falha de persistência sem preencher o ID do resultado")
+    void devePropagarFalhaDoBanco() {
+        var resultado = criarResultado();
+        try (var panache = mockStatic(PanacheEntityBase.class, CALLS_REAL_METHODS);
+                var arc = mockStatic(Arc.class)) {
+            configurarConsultas(panache);
+            configurarPersistencia(arc);
+            doThrow(new IllegalStateException("Falha no banco")).when(entityManager).persist(any());
 
-        for (ItemArquivoConsolidado item : ItemArquivoConsolidado.<ItemArquivoConsolidado>list(
-                "consolidado.id IN ?1", ids)) {
-            Long convenio = item.getItemRemessa().getRemessa().getConvenio();
-            convenios.putIfAbsent(item.getConsolidado().getId(), convenio);
+            assertThrows(IllegalStateException.class,
+                    () -> repositorio.persistir(Map.of(123L, resultado), dataAtual));
+
+            assertNull(resultado.getIdConsolidado());
         }
+    }
 
-        return consolidados.stream()
-                .map(consolidado -> {
-                    EvolucaoSituacaoConsolidado evolucao = situacoesRecentes.get(consolidado.getId());
-                    return new ConsolidadoConsultaDTO(
-                            consolidado.getId(),
-                            consolidado.getNome(),
-                            consolidado.getTipoArquivo().getNome(),
-                            evolucao == null ? null : evolucao.getSituacao().getNome(),
-                            consolidado.getDataHoraGeracao(),
-                            evolucao == null ? null : evolucao.getId().getDataHoraSituacao().toLocalTime(),
-                            convenios.get(consolidado.getId()),
-                            consolidado.getSequencialRetorno());
-                })
-                .toList();
+    @Test
+    @DisplayName("Deve usar os IDs gerados pela sequence nos vínculos de cada convênio")
+    void deveAtribuirIdsDistintos() {
+        var primeiro = criarResultado();
+        var segundo = criarResultado();
+        segundo.setConteudoArquivoConsolidadoPorConvenio(
+                Map.of(456L, segundo.getConteudoArquivoConsolidadoPorConvenio().get(123L)));
+        try (var panache = mockStatic(PanacheEntityBase.class, CALLS_REAL_METHODS);
+                var arc = mockStatic(Arc.class)) {
+            configurarConsultas(panache);
+            configurarPersistencia(arc);
+            var proximoId = new java.util.concurrent.atomic.AtomicLong(80L);
+            doAnswer(invocacao -> {
+                if (invocacao.getArgument(0) instanceof ConsolidadoPixAutomatico consolidado) {
+                    assertNull(consolidado.getId());
+                    consolidado.setId(proximoId.addAndGet(5L));
+                }
+                return null;
+            }).when(entityManager).persist(any());
+
+            var consolidados = repositorio.persistir(Map.of(123L, primeiro, 456L, segundo), dataAtual);
+
+            assertEquals(2, consolidados.size());
+            assertEquals(java.util.Set.of(123L, 456L), consolidados.keySet());
+            assertEquals(primeiro.getIdConsolidado(), consolidados.get(123L).getId());
+            assertEquals(segundo.getIdConsolidado(), consolidados.get(456L).getId());
+            assertEquals(java.util.Set.of(85L, 90L), consolidados.values().stream()
+                    .map(ConsolidadoPixAutomatico::getId).collect(java.util.stream.Collectors.toSet()));
+            assertEquals(java.util.Set.of(85L, 90L),
+                    java.util.Set.of(primeiro.getIdConsolidado(), segundo.getIdConsolidado()));
+            verify(entityManager, times(6)).persist(any());
+            var detalhes = ArgumentCaptor.forClass(ItemArquivoConsolidado.class);
+            verify(entityManager, times(2)).persist(detalhes.capture());
+            detalhes.getAllValues().forEach(detalhe ->
+                    assertEquals(detalhe.getConsolidado().getId(), detalhe.getId().getConsolidadoId()));
+            var evolucoes = ArgumentCaptor.forClass(EvolucaoSituacaoConsolidado.class);
+            verify(entityManager, times(2)).persist(evolucoes.capture());
+            evolucoes.getAllValues().forEach(evolucao ->
+                    assertEquals(evolucao.getConsolidado().getId(), evolucao.getId().getConsolidadoId()));
+        }
+    }
+
+    private void configurarConsultas(MockedStatic<PanacheEntityBase> panache) {
+        panache.when(() -> PanacheEntityBase.find("nome = ?1", EnumSituacaoRemessa.RETORNADO.name()))
+                .thenReturn(consultaSituacao);
+        when(consultaSituacao.firstResultOptional()).thenReturn(Optional.of(situacao));
+        panache.when(() -> PanacheEntityBase.findById(1)).thenReturn(tipoGerenciado);
+        panache.when(() -> PanacheEntityBase.findById(700001L)).thenReturn(itemGerenciado);
+    }
+
+    private void configurarPersistencia(MockedStatic<Arc> arc) {
+        arc.when(Arc::container).thenReturn(container);
+        when(container.instance(EntityManager.class)).thenReturn(handle);
+        when(handle.isAvailable()).thenReturn(true);
+        when(handle.get()).thenReturn(entityManager);
+    }
+
+    private ResultadoProcessamentoConsolidadoDTO criarResultado() {
+        var detalhe = DetalheArquivoConsolidadoDTO.builder()
+                .itemRemessa(ItemRemessa.builder().id(700001L).build())
+                .ordem(1).valor(new BigDecimal("100.50")).conteudoLinha("LINHA1").build();
+        return ResultadoProcessamentoConsolidadoDTO.builder()
+                .tipoArquivo(TipoArquivoRemessa.builder().id(1).build())
+                .sequencialRetorno(2L).nomeArquivoRetorno("ret123")
+                .nomeArquivoControle("controle").nomeArquivoResultadoScript("resultado")
+                .conteudoArquivoConsolidadoPorConvenio(Map.of(123L,
+                        ConteudoArquivoConsolidadoDTO.builder().detalhes(List.of(detalhe)).build())).build();
+    }
+
+    @Test
+    @DisplayName("Deve rejeitar consulta de consolidados sem data")
+    void deveRejeitarDataNulaNaConsultaDeConsolidados() {
+        SiaccException erro = assertThrows(
+                SiaccException.class,
+                () -> repositorio.buscarConsolidadosPorData(null));
+
+        assertEquals(RepositorioConsolidadoService.MSG_DATA_CONSULTA_NAO_INFORMADA, erro.getMessage());
+        verifyNoInteractions(entityManager);
+    }
+
+    @Test
+    @DisplayName("Deve buscar as linhas do consolidado em ordem")
+    void deveBuscarItensDoConsolidadoEmOrdem() {
+        try (var panache = mockStatic(PanacheEntityBase.class)) {
+            var itens = List.of(ItemArquivoConsolidado.builder().ordem(1).build());
+            panache.when(() -> PanacheEntityBase.list(
+                    "consolidado.id = ?1 ORDER BY ordem ASC", 10L)).thenReturn(itens);
+
+            assertSame(itens, repositorio.buscarItensArquivoConsolidado(10L));
+        }
     }
 }
