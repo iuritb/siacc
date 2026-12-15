@@ -21,3 +21,7 @@ Separe requisito explícito, inferência, proposta técnica, dúvida e decisão 
 ## Registro e validação
 
 Use `docs/templates/` e uma pasta por HU em `docs/work-items/` quando autorizado. Matriz: ID, fonte, requisito, arquivo/símbolo, teste/evidência, status (pendente, bloqueado, implementado, verificado). Teste critérios positivos e negativos, estados relevantes e regressões. Cobertura mínima informada: 80% por arquivo; não altere thresholds. Registre comandos, resultado real, limitações e pendências. Não declare sucesso com mocks quando integração real não foi validada.
+
+
+## Extensão v1.1 — integração
+A6: após A5 e autorização explícita para testes no ambiente autorizado, validar HTTP real, autenticação, payload, download e critérios pendentes. Registrar ambiente, versão backend/frontend, evidências sanitizadas, resultados e aprovação A6. Não publicar nem alterar infraestrutura. A5 pode registrar aceite técnico parcial; não equivale a A6. Mudança de contrato retorna ao gate afetado. A1–A5 continuam válidos como processo.

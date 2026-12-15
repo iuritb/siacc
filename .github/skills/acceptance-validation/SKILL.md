@@ -9,3 +9,6 @@ Leia `.github/copilot-instructions.md`, as instruções especializadas pertinent
 Exija A4 final. Compare diff, HU vigente, plano e matriz. Verifique critérios, regressões, permissões, segurança, estados assíncronos, contratos e cobertura por arquivo. Execute verificações locais não destrutivas autorizadas; registre resultados reais e limitações. Não corrija código automaticamente. Classifique achados por gravidade com arquivo/símbolo e teste. Separe aceite técnico de homologação negocial. Pare em A5.
 
 Use o template `docs/templates/acceptance-checklist.md`.
+
+
+Para escopo contract-first autorizado, leia `docs/context/backend-integration.md`, a skill `backend-contract-analysis` e a skill `api-integration` conforme a etapa. Implemente HTTP real e mocks isolados sob o mesmo contrato; não aplique a proibição de HTTP do escopo mock-first anterior. A HU permanece fonte de requisitos; divergências da API não alteram critérios. A5 não comprova integração real; A6 exige ambiente e evidência. Não avance gates automaticamente.

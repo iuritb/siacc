@@ -9,3 +9,6 @@ Leia `.github/copilot-instructions.md`, as instruções especializadas pertinent
 Extraia requisitos e critérios oficiais com fonte e versão. Diferencie histórico e descrição vigente. Identifique atores, regras, campos, ações, estados, dependências e lacunas; classifique bloqueantes e não bloqueantes. Compare HUs relacionadas. Entregue matriz inicial, escopo frontend/backend e perguntas ao PO. Não edite código. Pare em A1.
 
 Use o template `docs/templates/requirements-analysis.md`.
+
+
+Para escopo contract-first autorizado, leia `docs/context/backend-integration.md`, a skill `backend-contract-analysis` e a skill `api-integration` conforme a etapa. Implemente HTTP real e mocks isolados sob o mesmo contrato; não aplique a proibição de HTTP do escopo mock-first anterior. A HU permanece fonte de requisitos; divergências da API não alteram critérios. A5 não comprova integração real; A6 exige ambiente e evidência. Não avance gates automaticamente.

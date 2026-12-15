@@ -22,3 +22,6 @@
 ## Referências
 
 Leia [arquitetura](../docs/context/architecture.md) antes de mudanças estruturais e [fluxo de desenvolvimento](../docs/context/development-workflow.md) antes de validar. As instruções especializadas em `instructions/` complementam estas regras; consulte-as explicitamente se não estiverem carregadas. Em caso de conflito ou dúvida, preserve contratos e solicite orientação, em vez de presumir precedência.
+
+
+Para escopo contract-first autorizado, leia `docs/context/backend-integration.md`, a skill `backend-contract-analysis` e a skill `api-integration` conforme a etapa. Implemente HTTP real e mocks isolados sob o mesmo contrato; não aplique a proibição de HTTP do escopo mock-first anterior. A HU permanece fonte de requisitos; divergências da API não alteram critérios. A5 não comprova integração real; A6 exige ambiente e evidência. Não avance gates automaticamente.
