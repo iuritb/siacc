@@ -1,5 +1,6 @@
 import { ValidacaoConsolidadosResult } from './retorno-consolidado.contracts';
 import { ModeloConsolidado } from './retorno-consolidado.model';
+import { ConsolidadoConsultaDto } from './retorno-consolidado-dto.model';
 
 const HAS_OWN = (value: object, key: string): boolean =>
   Object.prototype.hasOwnProperty.call(value, key);
@@ -55,7 +56,10 @@ export function validarLocalDateTime(value: unknown): value is string {
 }
 
 function validarTextoOpcional(value: unknown): { valido: true; data: string | null } | { valido: false } {
-  if (value === null || value === undefined) {
+  if (value === undefined) {
+    return { valido: false };
+  }
+  if (value === null) {
     return { valido: true, data: null };
   }
   if (typeof value !== 'string') {
@@ -191,7 +195,7 @@ export function validarPayloadConsolidados(value: unknown): ValidacaoConsolidado
       }
     }
 
-    dados.push({
+    const dto: ConsolidadoConsultaDto = {
       id,
       nomeArquivo: nomeArquivo.data,
       tipoArquivo,
@@ -200,6 +204,17 @@ export function validarPayloadConsolidados(value: unknown): ValidacaoConsolidado
       dataHoraSituacao,
       convenio,
       sequencial
+    };
+
+    dados.push({
+      id: dto.id,
+      nomeArquivo: dto.nomeArquivo,
+      tipoArquivo: dto.tipoArquivo ?? null,
+      situacao: dto.situacao ?? null,
+      dataHoraProcessamento: dto.dataHoraProcessamento ?? null,
+      dataHoraSituacao: dto.dataHoraSituacao ?? null,
+      convenio: dto.convenio ?? null,
+      sequencial: dto.sequencial ?? null
     });
   }
 
