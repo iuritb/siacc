@@ -7,12 +7,50 @@
 | A2 | v0.2 | APROVADA em 15/12/2026 | Aprovação explícita do responsável pela etapa A2 da HU STRY00144093. Investigação aprovada com as ressalvas técnicas e dependências externas documentadas em `technical-investigation.md`. Não representa aprovação arquitetural, autorização de implementação, validação real do backend ou aceitação integral da HU. |
 | A3 | v0.3 | APROVADA COM RESSALVAS em 15/12/2026 | Aprovação explícita do responsável pela etapa A3 da HU STRY00144093. Arquitetura e planejamento incremental consolidados com RP-01 a RP-08. Não constitui autorização de implementação, aprovação de nenhum incremento, validação real do backend ou aceite funcional da HU. |
 | Plano INC-01 | v0.3 definitiva | APROVADO COM RESSALVAS em 15/12/2026 | Aprovação explícita do responsável pela HU STRY00144093 do documento `inc-01-implementation-plan.md`. DI-01 a DI-07 e as definições técnicas complementares do plano foram aprovadas. Verificação documental: COMPATÍVEL COM RESSALVAS — SEM BLOQUEADOR MATERIAL. RESS-01 e OBS-01 a OBS-04 foram aceitas. RP-08 permanece parcialmente pendente. Não autoriza implementação, não comprova funcionamento, não aprova o INC-01 implementado e não constitui aprovação integral de A4. |
+| Plano de saneamento INC-01 | v0.2 | APROVADO COM RESSALVAS RF-01 A RF-03 em 16/12/2026 | Aprovação expressa do responsável pelo plano documental; execução do saneamento não autorizada. |
+| Plano residual SR-01 | v0.2 | APROVADO em 16/12/2026 | Aprovação expressa do responsável pelo plano residual. AR-01 a AR-05 considerados atendidos. Registro documental autorizado exclusivamente; execução do SR-01 não autorizada. Confirmação de integridade inicial pendente; alteração funcional SR-B não autorizada. INC-01 não aprovado e INC-02 a INC-06 bloqueados. |
 | A4 — INC-01 | v0.3 definitiva | EM ANDAMENTO desde 15/12/2026 | Autorização explícita do responsável concedida em 15/12/2026 para implementação exclusiva do INC-01 da STRY00144093, conforme o plano definitivo v0.3 aprovado com ressalvas. A implementação está autorizada; o código e o incremento ainda aguardam aprovação técnica independente. INC-02 a INC-06 não estão autorizados. |
 | MC-01 | Revisão técnica independente | APROVADA COM RESSALVAS EXPRESSAS DO RESPONSÁVEL em 16/12/2026 | Aprovação formal do responsável pela manutenção corretiva do template legado do Relatório de Remessas. Objetivo comprovado: eliminação dos erros NG5002, remoção da duplicação estrutural e preservação das funcionalidades legadas e do protótipo Consolidados. A aprovação encerra a MC-01 quanto ao objetivo corretivo, mantém a A4 do INC-01 em andamento e não aprova o INC-01 nem autoriza INC-02 a INC-06. |
 | Evidências de integridade da MC-01 | Complementação concluída | ACEITA COMO REFERÊNCIA OPERACIONAL, COM RESSALVAS | Baseline histórica da complementação registrada em 16/12/2026. A confirmação dos hashes originais é obrigatória antes de qualquer saneamento. |
 | SAN-08 | MC01-P02 | ENCAMINHAMENTO DOCUMENTAL AUTORIZADO; EXECUÇÃO NÃO AUTORIZADA | MC01-P02 encaminhada ao SAN-08. Nenhum saneamento foi autorizado ou iniciado por este registro. |
 | A5 | — | Pendente | — |
 | A6 — Validação da integração real com o backend | — | PENDENTE | Exige A5 aprovada e autorização explícita própria; a aprovação de A5 não implica aprovação automática de A6. |
+| Modelo consolidado INC-02 a INC-06 | — | AUTORIZADO EM 16/12/2026, EXECUÇÃO CONDICIONADA AO GATE DO INC-01 | O responsável autorizou a execução sequencial completa de INC-02 a INC-06 após verificação técnica satisfatória do INC-01. A aprovação formal da implementação completa permanece condicionada à revisão técnica independente final e à decisão expressa do responsável. A5 e A6 permanecem pendentes. |
+
+**Correção do bloqueio do gate inicial — 16/12/2026**
+
+O diagnóstico que comparou os arquivos pós-SR-A com as referências pré-SR-A foi
+retificado. Os onze arquivos protegidos correspondem integralmente às referências
+definitivas de tamanho e SHA-256 após SR-A/SR-B.
+
+Resultados do recontrole:
+
+- Branch: `feat/prototipo-consolidado`.
+- HEAD: `ac858fca49ae4aab4d92b583eb936b42e30f9d16`.
+- Os dez arquivos do INC-01 e o HTML legado corresponderam às referências completas.
+- `npx --no-install tsc --noEmit -p tsconfig.spec.json`: aprovado.
+- `npx --no-install tsc --noEmit --listFiles -p tsconfig.spec.json`: aprovado.
+- Três specs do INC-01: 182 testes aprovados em 3 suites.
+- Cobertura dirigida: configuração HTTP acima de 80% em todas as métricas aplicáveis;
+  helpers acima de 80%; modelo de erro e serviço com 100%.
+
+O bloqueio anterior foi resolvido sem alteração dos arquivos protegidos. A
+autorização consolidada vigente permite prosseguir diretamente para INC-02.
+
+**Registro da autorização consolidada — 16/12/2026**
+
+O responsável aceitou as ressalvas documentais RFN-01 a RFN-04 da atividade 33 e
+autorizou a mudança para o modelo consolidado de implementação da STRY00144093 e a
+execução sequencial completa dos incrementos INC-02 a INC-06.
+
+Esta autorização está condicionada à verificação técnica inicial satisfatória do
+INC-01, à preservação da integridade dos arquivos protegidos e à preservação dos
+critérios técnicos, contratuais e arquiteturais aprovados.
+
+O prosseguimento não exige aprovações intermediárias individuais de INC-02 a INC-06,
+desde que não existam bloqueadores materiais. Aprovação formal da implementação
+completa permanece condicionada à revisão técnica independente e à decisão expressa
+do responsável. A5 e A6 permanecem pendentes.
 
 **Estado efetivo do A4 em 15/12/2026:** INC-01 IMPLEMENTADO COM PENDÊNCIAS — NÃO APTO À APROVAÇÃO. O código autorizado foi criado nos dez arquivos previstos, as três specs passaram integralmente e a cobertura direcionada atingiu o mínimo aprovado nos quatro arquivos executáveis. A compilação TypeScript noEmit passou. A regressão integral ficou bloqueada pela spec legada de `RelatorioRemessaComponent`, com erros de template em `section`/`ng-template`; ambos os builds Angular falharam pelos mesmos erros de template existente. O incremento não está aprovado. A4 permanece em andamento. INC-02 a INC-06 não autorizados. A5 e A6 pendentes.
 
@@ -162,7 +200,10 @@ ou à MC-01 sem evidência.
 | MC-01 | Aprovada com ressalvas |
 | Plano definitivo INC-01 v0.3 | Aprovação vigente preservada |
 | Baseline INC-01 | Aceita operacionalmente com ressalvas |
+| Plano de saneamento INC-01 v0.2 | Aprovado com RF-01 a RF-03 |
+| Autorização de execução | Pendente |
 | Confirmação dos hashes antes do saneamento | Obrigatória |
+| Confirmação da integridade inicial | Obrigatória e pendente |
 | Preparação do saneamento | Liberada |
 | INC-01 | Implementado, não aprovado |
 | SAN-01 a SAN-08 | Execução não autorizada |
@@ -171,6 +212,60 @@ ou à MC-01 sem evidência.
 | INC-02 a INC-06 | Bloqueados |
 | A5 | Pendente |
 | A6 | Pendente |
+
+### Registro da antecipação da etapa A6 — 16/12/2026
+
+**HU:** STRY00144093
+
+**Decisão expressa do responsável:** antecipar a etapa A6 — Integração real
+com o backend — em relação à revisão técnica independente consolidada e à
+aceitação técnica A5.
+
+**Finalidade autorizada:** estabelecer e validar a comunicação efetiva da
+funcionalidade Retorno Consolidado com o backend publicado do Pix Automático,
+limitada às operações de consulta e download previstas no contrato.
+
+**Preservações obrigatórias:**
+
+- A antecipação não elimina ou substitui A4, a revisão técnica independente
+  consolidada ou A5.
+- A antecipação não aprova formalmente A4, A5 ou A6.
+- Não foram autorizadas operações de geração, alteração ou exclusão no backend.
+- Não foram autorizados commit, push, instalação de dependências ou alteração
+  do backend.
+
+**Estado registrado:**
+
+| Controle | Estado após a antecipação |
+|---|---|
+| A4 | Em andamento |
+| Revisão técnica independente consolidada | Não iniciada |
+| A5 | Pendente |
+| A6 | Antecipada para execução; validação integral ainda não comprovada |
+
+### Registro técnico pós-SR-B em 16/12/2026
+
+A execução técnica do segundo momento SR-B foi concluída com o escopo autorizado:
+
+- SR-G0B confirmado antes das alterações.
+- Correção normativa C03 aplicada exclusivamente em `src/app/features/retorno-consolidado/config/retorno-consolidado-http.config.ts`.
+- RA-01 resolvida em `src/app/features/retorno-consolidado/config/retorno-consolidado-http.config.spec.ts`.
+- Três specs direcionadas: 182/182 testes aprovados.
+- Cobertura individual dos quatro executáveis: atendida em statements, branches, functions e lines.
+- Regressão integral: 157 suites e 2944 testes aprovados.
+- Compilação TypeScript sem emissão: aprovada.
+- Build Angular padrão: aprovado.
+- Build Single SPA de produção: aprovado.
+- SR-G2B confirmado; os arquivos SR-C preservaram seus hashes pós-SR-A.
+
+Estados preservados:
+
+- INC-01 NÃO APROVADO.
+- INC-02 A INC-06 BLOQUEADOS.
+- A4 EM ANDAMENTO.
+- A5 E A6 PENDENTES.
+- MC01-P02 COM ENCERRAMENTO FORMAL PENDENTE.
+- SR-01 aguardando revisão independente e decisão formal.
 
 A aprovação da MC-01 não encerra A4, não aprova o INC-01 e não autoriza incrementos
 posteriores, A5 ou A6.
@@ -299,3 +394,189 @@ A aceitação operacional permite exclusivamente a preparação do saneamento.
 **PREPARAÇÃO DO SANEAMENTO: LIBERADA.**
 
 **EXECUÇÃO DO SANEAMENTO: NÃO AUTORIZADA.**
+
+### Aprovação do plano de saneamento INC-01 v0.2
+
+**Data da aprovação:** 16/12/2026.
+
+**Decisão expressa do responsável:**
+
+O plano de saneamento INC-01 v0.2 foi aprovado com as ressalvas RF-01 a RF-03. A aprovação autoriza exclusivamente o registro documental da aprovação. A execução do saneamento permanece não autorizada.
+
+**Classificação vigente:**
+
+**PLANO DE SANEAMENTO INC-01 v0.2 — APROVADO COM RESSALVAS RF-01 A RF-03.**
+
+#### RF-01 — Evidência insuficiente de H15
+
+H15 permanece sob ressalva. O teste existente demonstra tratamento de campos adicionais, mas não comprova documentalmente todos os comportamentos relacionados a propriedades especiais. O requisito original do plano definitivo INC-01 v0.3 prevalece. A futura execução autorizada deverá verificar a suficiência dos testes existentes e realizar eventuais complementações estritamente dentro do escopo aprovado. A revisão técnica independente deverá confirmar o atendimento integral do grupo; a classificação atual não dispensa essa validação.
+
+#### RF-02 — Interpretação normativa de S05 e S06
+
+Na criação dos Observables, não ocorrerá exceção síncrona e nenhuma requisição HTTP será iniciada. Antes da inscrição, não ocorrerá requisição nem emissão. Após a inscrição com argumento inválido, o Observable deverá emitir o erro reativo local esperado, com classificação `argument`, sem iniciar requisição HTTP. Essa interpretação prevalece sobre imprecisões eventuais de redação na matriz do plano v0.2.
+
+#### RF-03 — Confirmação obrigatória da baseline
+
+As referências históricas de integridade foram incorporadas ao plano v0.2. Sua disponibilidade documental não comprova correspondência binária com os arquivos atuais. Antes da primeira alteração da futura execução autorizada, serão obrigatórios:
+
+1. identificação dos dez arquivos do INC-01;
+2. recálculo individual dos hashes SHA-256;
+3. confirmação dos tamanhos individuais;
+4. comparação com as referências históricas;
+5. confirmação do hash e do tamanho do HTML legado corrigido pela MC-01;
+6. registro do estado Git e do estado inicial do workspace;
+7. identificação de divergências;
+8. interrupção diante de divergência não autorizada;
+9. encaminhamento de impedimentos ao responsável.
+
+Os valores históricos não serão substituídos silenciosamente. A baseline não será recriada por este registro.
+
+#### Categorias de alteração
+
+- Categoria A — alterações previstas: `retorno-consolidado.helpers.ts`, `retorno-consolidado.helpers.spec.ts`, `retorno-consolidado-http.config.spec.ts` e `retorno-consolidado.service.spec.ts`.
+- Categoria B — alterações condicionais: `retorno-consolidado-dto.model.ts` e `retorno-consolidado-http.config.ts`. Alterações dependerão de necessidade técnica demonstrada e autorização específica da execução.
+- Categoria C — preservação obrigatória: `retorno-consolidado.model.ts`, `retorno-consolidado.contracts.ts`, `retorno-consolidado-error.model.ts` e `retorno-consolidado.service.ts`. Qualquer alteração futura exigirá autorização complementar.
+
+O HTML legado corrigido pela MC-01 e todos os arquivos externos ao escopo permanecem protegidos.
+
+#### Preservação dos critérios técnicos
+
+A aprovação do plano v0.2 não altera o plano definitivo INC-01 v0.3, as decisões DI-01 a DI-07, a arquitetura aprovada em A3, o contrato backend documentado, o tratamento de SAN-01 a SAN-08, a matriz dos 33 grupos, a compilação efetiva dos dez arquivos, a cobertura mínima de 80% por arquivo executável e métrica aplicável, a regressão integral, os dois builds previstos, a validação LCOV/XML e a revisão técnica independente.
+
+MC01-P01 permanece aceita. MC01-P02 permanece pendente e encaminhada ao SAN-08. Não é declarado aprovado o Quality Gate do SonarQube.
+
+A aprovação das categorias não autoriza alteração imediata de código. A execução do saneamento permanece condicionada à confirmação da integridade inicial e à autorização expressa específica do responsável.
+
+### Registro da execução autorizada do saneamento — 16/12/2026
+
+Autorização expressa aplicada: execução exclusiva de SAN-01 a SAN-08 do INC-01,
+conforme o plano de saneamento v0.2 aprovado com RF-01 a RF-03 e condicionada à
+integridade inicial.
+
+**G0 — INTEGRIDADE INICIAL CONFIRMADA.**
+
+- Branch inicial: `feat/prototipo-consolidado`.
+- HEAD inicial: `ac858fca49ae4aab4d92b583eb936b42e30f9d16`.
+- Os dez arquivos do INC-01 tiveram tamanho e SHA-256 correspondentes às referências históricas.
+- Os dez hashes iniciais possuíam 64 caracteres hexadecimais.
+- Os dez arquivos eram não rastreados, não ignorados e sem alteração staged.
+- O HTML legado manteve 25703 bytes e SHA-256
+  `CA70D71005AEC8270498797652EA7CBA18488276BEBE2FBFCDBF90F3EF336893`.
+- Não havia arquivos ignorados relevantes.
+- Alterações pré-existentes foram identificadas em LCOV, XML e HTML legado; o
+  saneamento não alterou manualmente esses artefatos.
+- Node.js inicial: `v24.16.0`.
+- npm inicial: `11.13.0`.
+
+Alterações realizadas:
+
+- Categoria B: `retorno-consolidado-dto.model.ts` alterado para representar campos
+  opcionais do transporte e participar da construção tipada; não houve alteração
+  funcional adicional.
+- Categoria A: helpers, spec dos helpers, spec de configuração HTTP e spec do serviço
+  complementados conforme SAN-01, SAN-02, SAN-04, SAN-05, SAN-07 e SAN-08.
+- Categoria C preservada integralmente: modelo, contratos, erro e serviço HTTP
+  não tiveram alteração de tamanho nem hash.
+- Arquivos externos protegidos não tiveram alteração manual.
+
+Validações:
+
+- Compilação `tsc --noEmit`: código de saída 0.
+- Compilação `--listFiles`: código de saída 0 e presença individual dos dez arquivos.
+- Testes direcionados: 3 suites e 162 testes aprovados, código de saída 0.
+- Cobertura direcionada: config HTTP 88,46% statements, 89,47% branches,
+  100% functions e 88,46% lines; helpers 99,09% statements, 98,90% branches,
+  100% functions e 99,09% lines; erro 100% nas métricas aplicáveis; serviço
+  100% nas quatro métricas.
+- Regressão integral: 157 suites e 2924 testes aprovados, código de saída 0.
+- Build Angular: código de saída 0.
+- Build Single SPA: código de saída 0.
+- LCOV final: 339 registros `SF`, 339 `end_of_record`, quatro arquivos executáveis presentes.
+- XML final: sintaxe válida, raiz `testExecutions`, ausência de U+0000.
+
+**G2 — INTEGRIDADE FINAL CONFIRMADA.**
+
+Arquivos efetivamente alterados pelo saneamento:
+
+- `retorno-consolidado-dto.model.ts`;
+- `retorno-consolidado.helpers.ts`;
+- `retorno-consolidado.helpers.spec.ts`;
+- `retorno-consolidado-http.config.spec.ts`;
+- `retorno-consolidado.service.spec.ts`.
+
+A regeneração natural produziu alterações em `coverage/lcov.info` e
+`reports/sonarqubeTestReport.xml`. O XML não contém U+0000 após a correção do
+rótulo C04. O HTML legado permanece com o hash inicial.
+
+Estado dos gates após a execução:
+
+- INC-01 não aprovado.
+- INC-02 a INC-06 bloqueados.
+- A4 em andamento.
+- A5 e A6 pendentes.
+- Necessária revisão técnica independente dos resultados.
+
+## Registro formal da aprovação do plano residual SR-01 v0.2
+
+**HU:** STRY00144093  
+**Atividade:** SR-01 — Saneamento residual do INC-01  
+**Documento:** `docs/work-items/STRY00144093/inc-01-residual-sanitation-plan.md`  
+**Versão aprovada:** v0.2  
+**Data:** 16/12/2026  
+**Decisão:** APROVADO  
+**AR-01 a AR-05:** ATENDIDOS
+
+**Autorização concedida:** exclusivamente o registro documental desta aprovação.
+
+**Autorização de execução:** NÃO CONCEDIDA.
+
+**Alteração funcional SR-B:** NÃO AUTORIZADA.
+
+**Confirmação de integridade inicial:** PENDENTE e obrigatória antes da primeira alteração da futura execução SR-01.
+
+**Estados preservados:** INC-01 não aprovado; INC-02 a INC-06 bloqueados; A4 em andamento; A5 e A6 pendentes.
+
+### Declaração expressa do responsável
+
+> Aprovo o plano residual SR-01 v0.2, considerando AR-01 a AR-05 atendidos. Autorizo exclusivamente o registro documental da aprovação. Todas as restrições, categorias de alteração e critérios técnicos permanecem vigentes. A execução do SR-01 permanece não autorizada, INC-01 não aprovado e INC-02 a INC-06 bloqueados.
+
+### Consolidação documental de AR-01 a AR-05
+
+| Ajuste | Resultado |
+|---|---|
+| AR-01 | Referência histórica SHA-256 do DTO corrigida e validada documentalmente. |
+| AR-02 | Política normativa de normalização e validação da URL consolidada. |
+| AR-03 | Semântica reativa de S04 corrigida no planejamento. |
+| AR-04 | Preservação da correção MC01-P02 estabelecida. |
+| AR-05 | Sequência de preservação das evidências direcionadas e integrais consolidada. |
+
+A validação documental posterior realizada pelo responsável confirmou onze referências SHA-256 com 64 caracteres hexadecimais, a correspondência textual da referência histórica do DTO, a ausência da referência incorreta e a distinção entre essas referências e o HEAD Git histórico.
+
+Essa validação é exclusivamente documental. Não constitui recálculo dos hashes do código-fonte, nova coleta de baseline ou confirmação da integridade atual do repositório. O procedimento PowerShell da atividade anterior não foi executado por indisponibilidade de shell.
+
+### Estado consolidado após o registro
+
+| Etapa | Estado |
+|---|---|
+| A1 | Aprovada |
+| A2 | Aprovada com ressalvas |
+| A3 | Aprovada com ressalvas |
+| A4 | Em andamento |
+| MC-01 | Encerrada com ressalvas |
+| Plano definitivo INC-01 v0.3 | Aprovado com ressalvas |
+| Plano de saneamento v0.2 | Aprovado com RF-01 a RF-03 |
+| SAN-01 a SAN-08 | Executados, sujeitos às pendências residuais identificadas |
+| Revisão independente pós-saneamento | Concluída, com pendências residuais |
+| Plano residual SR-01 v0.2 | Aprovado |
+| AR-01 a AR-05 | Atendidos |
+| Registro documental SR-01 | Concluído |
+| Autorização de execução SR-01 | Pendente |
+| Confirmação de integridade inicial SR-01 | Pendente |
+| Alteração funcional SR-B | Não autorizada |
+| Execução SR-01 | Não iniciada |
+| Revisão independente residual | Pendente |
+| MC01-P02 | Encerramento formal pendente |
+| INC-01 | Não aprovado |
+| INC-02 a INC-06 | Bloqueados |
+| A5 | Pendente |
+| A6 | Pendente |
