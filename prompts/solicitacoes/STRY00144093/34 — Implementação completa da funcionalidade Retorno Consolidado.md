@@ -676,3 +676,19 @@ Não interromper a atividade após concluir somente um incremento, salvo bloquea
 O objetivo desta autorização consolidada é concluir a implementação frontend integral da STRY00144093.
 
 Após a entrega, aguardar revisão técnica independente e decisão expressa do responsável.
+
+## 19. Autorização expressa do responsável — 16/12/2026
+
+Aceito as ressalvas documentais RFN-01 a RFN-04 da atividade 33. Autorizo a mudança para o modelo consolidado de implementação da STRY00144093 e a execução sequencial completa dos incrementos INC-02 a INC-06, condicionada à verificação técnica inicial satisfatória do INC-01 e à preservação dos critérios aprovados.
+
+Autorizo o prosseguimento sem aprovações intermediárias individuais, desde que não existam bloqueadores materiais.
+
+A aprovação formal da implementação completa permanece condicionada à revisão técnica independente final e à minha decisão expressa.
+
+A5 e A6 permanecem pendentes.
+
+Registrar esta autorização em `docs/work-items/STRY00144093/approvals.md`, preservando o histórico das decisões anteriores.
+
+Esta autorização substitui exclusivamente a exigência de aprovações intermediárias individuais dos incrementos INC-02 a INC-06. Todas as demais restrições técnicas, contratuais, arquiteturais e de qualidade permanecem vigentes.
+
+Iniciar a execução pelo gate de verificação técnica do INC-01 e, quando satisfatório, prosseguir com a implementação completa conforme este prompt.
