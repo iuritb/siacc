@@ -1,4 +1,4 @@
-retorno-consolidado.model.tsexport interface ModeloConsolidado {
+export interface ModeloConsolidado {
   readonly id: number;
   readonly nomeArquivo: string | null;
   readonly tipoArquivo: string | null;
