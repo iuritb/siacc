@@ -32,6 +32,8 @@ describe('C02', () => {
 describe('C03', () => {
   it('compõe URLs com contexto e barras finais normalizadas', () => {
     expect(validarBaseUrl('https://example.invalid/batch///')).toBe('https://example.invalid/batch');
+    expect(validarBaseUrl('http://example.invalid')).toBe('http://example.invalid');
+    expect(validarBaseUrl('https://example.invalid')).toBe('https://example.invalid');
     expect(montarUrlConsulta('https://example.invalid/batch/', '2026-12-15'))
       .toBe('https://example.invalid/batch/consulta/consolidado/2026-12-15');
     expect(montarUrlDownload('https://example.invalid/batch///', 123))
@@ -40,15 +42,27 @@ describe('C03', () => {
 });
 
 describe('C04', () => {
-  it.each([
-    '', '   ', '__SIACC_BATCH_REMESSA_URL__', '/relativo',
-    'ftp://example.invalid', 'http:///sem-host',
-    'https://usuario:senha@example.invalid',
-    'https://example.invalid?x=1', 'https://example.invalid#x',
-    'https://example.invalid\\batch', 'https://example.invalid/batch dois',
-    'https://example.invalid/\u0000'
-  ])('rejeita base invalida %p', value => {
-    expect(() => validarBaseUrl(value)).toThrow(ErroTecnicoConsolidado);
+  const casosInvalidos: ReadonlyArray<{ rotulo: string; valor: string }> = [
+    { rotulo: 'URL vazia', valor: '' },
+    { rotulo: 'URL somente com espacos', valor: '   ' },
+    { rotulo: 'placeholder', valor: '__SIACC_BATCH_REMESSA_URL__' },
+    { rotulo: 'URL relativa', valor: '/relativo' },
+    { rotulo: 'espaco externo inicial', valor: ' https://example.invalid' },
+    { rotulo: 'espaco externo final', valor: 'https://example.invalid ' },
+    { rotulo: 'delimitador vazio de host HTTP', valor: 'http://' },
+    { rotulo: 'delimitador vazio de host HTTPS', valor: 'https://' },
+    { rotulo: 'protocolo nao permitido', valor: 'ftp://example.invalid' },
+    { rotulo: 'URL malformada sem host', valor: 'http:///sem-host' },
+    { rotulo: 'credenciais', valor: 'https://usuario:senha@example.invalid' },
+    { rotulo: 'query string', valor: 'https://example.invalid?x=1' },
+    { rotulo: 'fragmento', valor: 'https://example.invalid#x' },
+    { rotulo: 'backslash', valor: 'https://example.invalid\\batch' },
+    { rotulo: 'espaco interno', valor: 'https://example.invalid/batch dois' },
+    { rotulo: 'URL contendo caractere NUL', valor: 'https://example.invalid/\u0000' }
+  ];
+
+  it.each(casosInvalidos)('rejeita $rotulo', ({ valor }) => {
+    expect(() => validarBaseUrl(valor)).toThrow(ErroTecnicoConsolidado);
   });
 });
 
