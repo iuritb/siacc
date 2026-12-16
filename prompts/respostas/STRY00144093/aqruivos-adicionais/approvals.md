@@ -15,6 +15,22 @@
 | SAN-08 | MC01-P02 | ENCAMINHAMENTO DOCUMENTAL AUTORIZADO; EXECUÇÃO NÃO AUTORIZADA | MC01-P02 encaminhada ao SAN-08. Nenhum saneamento foi autorizado ou iniciado por este registro. |
 | A5 | — | Pendente | — |
 | A6 — Validação da integração real com o backend | — | PENDENTE | Exige A5 aprovada e autorização explícita própria; a aprovação de A5 não implica aprovação automática de A6. |
+| Modelo consolidado INC-02 a INC-06 | — | AUTORIZADO EM 16/12/2026, EXECUÇÃO CONDICIONADA AO GATE DO INC-01 | O responsável autorizou a execução sequencial completa de INC-02 a INC-06 após verificação técnica satisfatória do INC-01. A aprovação formal da implementação completa permanece condicionada à revisão técnica independente final e à decisão expressa do responsável. A5 e A6 permanecem pendentes. |
+
+**Registro da autorização consolidada — 16/12/2026**
+
+O responsável aceitou as ressalvas documentais RFN-01 a RFN-04 da atividade 33 e
+autorizou a mudança para o modelo consolidado de implementação da STRY00144093 e a
+execução sequencial completa dos incrementos INC-02 a INC-06.
+
+Esta autorização está condicionada à verificação técnica inicial satisfatória do
+INC-01, à preservação da integridade dos arquivos protegidos e à preservação dos
+critérios técnicos, contratuais e arquiteturais aprovados.
+
+O prosseguimento não exige aprovações intermediárias individuais de INC-02 a INC-06,
+desde que não existam bloqueadores materiais. Aprovação formal da implementação
+completa permanece condicionada à revisão técnica independente e à decisão expressa
+do responsável. A5 e A6 permanecem pendentes.
 
 **Estado efetivo do A4 em 15/12/2026:** INC-01 IMPLEMENTADO COM PENDÊNCIAS — NÃO APTO À APROVAÇÃO. O código autorizado foi criado nos dez arquivos previstos, as três specs passaram integralmente e a cobertura direcionada atingiu o mínimo aprovado nos quatro arquivos executáveis. A compilação TypeScript noEmit passou. A regressão integral ficou bloqueada pela spec legada de `RelatorioRemessaComponent`, com erros de template em `section`/`ng-template`; ambos os builds Angular falharam pelos mesmos erros de template existente. O incremento não está aprovado. A4 permanece em andamento. INC-02 a INC-06 não autorizados. A5 e A6 pendentes.
 
