@@ -1,0 +1,232 @@
+{
+    "HU":  "STRY00144093",
+    "Atividade":  "Complementacao das evidencias de integridade do INC-01",
+    "DataHorarioEfetivosUtc":  "2026-12-16T11:14:23.0629001Z",
+    "Branch":  "feat/prototipo-consolidado",
+    "Head":  "ac858fca49ae4aab4d92b583eb936b42e30f9d16",
+    "Limites":  [
+                    "Nao comprova preservacao historica",
+                    "Nao aprova INC-01",
+                    "Nao autoriza saneamento",
+                    "A5 e A6 pendentes"
+                ],
+    "ArquivosInc01":  [
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/domain/retorno-consolidado-dto.model.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  358,
+                              "SHA256":  "5DDDDBEF0744440990F559D2492E9C4B9C7AE970988D5FF063F876F2CA6B0BD2",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:05:14.5233551Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/domain/retorno-consolidado.model.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  353,
+                              "SHA256":  "A3C725ECF4B3842BC8DD4FFB70DB7FB6E6DA5F0C5B3B039264E802341DBF0E49",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:05:14.7972434Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/domain/retorno-consolidado.contracts.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  539,
+                              "SHA256":  "BD1FB7A7CA67245F7A641B64C5498E23249D4F6C4B328EC2B7CDD0CBD092B188",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:05:15.1230437Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/domain/retorno-consolidado-error.model.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  176,
+                              "SHA256":  "9B776014B7B17C7A621BCFAFC0BF88A2860135319841A89560E740810916AC24",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:05:15.4198895Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/domain/retorno-consolidado.helpers.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  7068,
+                              "SHA256":  "B7A9B18B956AD4B4CF26D612900FAB14D82CE724D6A17EA15127357F22893368",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:07:01.8564656Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/domain/retorno-consolidado.helpers.spec.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  7614,
+                              "SHA256":  "F66F7412F6B158AC283CC7AD0316F050FA745AB85566327186113C03E3C210F8",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:06:00.5805283Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/config/retorno-consolidado-http.config.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  2269,
+                              "SHA256":  "C3B77ACEDFE896C43FFFE33A26BBD1E2D54F68603C0120CA8190B0675688E457",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:07:50.6737131Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/features/retorno-consolidado/config/retorno-consolidado-http.config.spec.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  2380,
+                              "SHA256":  "160C47FE874333B389A67C54A017EED0FD056FCE611F16C257CFA265A0F27435",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:05:51.6606860Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/services/retorno-consolidado/retorno-consolidado.service.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  1603,
+                              "SHA256":  "05069F40B88F50D75AE38DDBDA853F6830FCE612648C7F262E5620A8FB99A743",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:05:16.2419088Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          },
+                          {
+                              "Caminho":  "src/app/services/retorno-consolidado/retorno-consolidado.service.spec.ts",
+                              "Classificacao":  "INC-01",
+                              "Existencia":  true,
+                              "TamanhoBytes":  8217,
+                              "SHA256":  "387E32F34ACDE023E91CF8DA611A6E0E8174E7F46E78D18A68ECF54290B75DC5",
+                              "Hash64":  true,
+                              "LastWriteTimeUtc":  "2026-12-15T20:08:45.3589016Z",
+                              "RastreadoGit":  false,
+                              "Unstaged":  false,
+                              "Staged":  false,
+                              "Ignorado":  false,
+                              "RegraIgnore":  null
+                          }
+                      ],
+    "HtmlLegado":  {
+                       "Caminho":  "src/app/pages/relatorioremessa/relatorioremessa.component.html",
+                       "Classificacao":  "HTML legado MC-01",
+                       "Existencia":  true,
+                       "TamanhoBytes":  25703,
+                       "SHA256":  "CA70D71005AEC8270498797652EA7CBA18488276BEBE2FBFCDBF90F3EF336893",
+                       "Hash64":  true,
+                       "LastWriteTimeUtc":  "2026-12-15T22:22:53.0636942Z",
+                       "RastreadoGit":  true,
+                       "Unstaged":  true,
+                       "Staged":  false,
+                       "Ignorado":  false,
+                       "RegraIgnore":  null
+                   },
+    "Artefatos":  [
+                      {
+                          "Caminho":  "coverage/lcov.info",
+                          "Classificacao":  "Artefato LCOV existente",
+                          "Existencia":  true,
+                          "TamanhoBytes":  329759,
+                          "SHA256":  "750983F0FD0E1527ABE5918905D87EBE97338E2E58F3A890C9391F515AE24CE0",
+                          "Hash64":  true,
+                          "LastWriteTimeUtc":  "2026-12-16T10:40:10.7287559Z",
+                          "RastreadoGit":  true,
+                          "Unstaged":  true,
+                          "Staged":  false,
+                          "Ignorado":  false,
+                          "RegraIgnore":  null
+                      },
+                      {
+                          "Caminho":  "reports/sonarqubeTestReport.xml",
+                          "Classificacao":  "Artefato XML existente",
+                          "Existencia":  true,
+                          "TamanhoBytes":  423670,
+                          "SHA256":  "EAA2A49DF0C8E54FB2092BC2774012B41D885292133C912C0023796114FA7AA7",
+                          "Hash64":  true,
+                          "LastWriteTimeUtc":  "2026-12-16T10:40:08.1791277Z",
+                          "RastreadoGit":  true,
+                          "Unstaged":  true,
+                          "Staged":  false,
+                          "Ignorado":  false,
+                          "RegraIgnore":  null
+                      }
+                  ],
+    "LCOV":  {
+                 "SF":  339,
+                 "EndOfRecord":  339,
+                 "EstruturaBasicaConsistente":  true,
+                 "FourExecutableRefs":  [
+                                            {
+                                                "Path":  "src/app/features/retorno-consolidado/domain/retorno-consolidado-error.model.ts",
+                                                "Presente":  true
+                                            },
+                                            {
+                                                "Path":  "src/app/features/retorno-consolidado/domain/retorno-consolidado.helpers.ts",
+                                                "Presente":  true
+                                            },
+                                            {
+                                                "Path":  "src/app/features/retorno-consolidado/config/retorno-consolidado-http.config.ts",
+                                                "Presente":  true
+                                            },
+                                            {
+                                                "Path":  "src/app/services/retorno-consolidado/retorno-consolidado.service.ts",
+                                                "Presente":  true
+                                            }
+                                        ]
+             },
+    "XML":  {
+                "ValidaSintaticamente":  false,
+                "ElementoRaizPresente":  true,
+                "FechamentoRaizPresente":  true,
+                "NulCount":  1,
+                "PrimeiroErroLinha":  3068,
+                "PrimeiroErroColuna":  73,
+                "ElementoOuMensagem":  "\u0027.\u0027, valor hexadecimal 0x00, é um caractere inválido. Linha 3068, posição 73.",
+                "CasoC04Associado":  "Presenca textual de C04 na posicao 411051"
+            }
+}
