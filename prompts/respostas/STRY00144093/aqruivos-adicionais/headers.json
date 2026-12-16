@@ -1,0 +1,17 @@
+
+{type: "https://pix.bcb.gov.br/api/v2/error/AcessoNegado", title: "Acesso Negado", status: 403,…}
+detail
+: 
+"Requisição de participante autenticado que viola alguma regra de autorização"
+status
+: 
+403
+title
+: 
+"Acesso Negado"
+type
+: 
+"https://pix.bcb.gov.br/api/v2/error/AcessoNegado"
+violacoes
+: 
+[]
