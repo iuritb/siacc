@@ -70,15 +70,19 @@ describe('H05', () => {
 });
 
 describe('H06', () => {
-  it.each([undefined, 7, {}, false])('rejeita nomeArquivo ausente ou invalido: %p', nomeArquivo => {
+  it('rejeita propriedade propria com undefined', () => {
+    const registro = registroCompleto({ nomeArquivo: undefined });
+    expect(Object.prototype.hasOwnProperty.call(registro, 'nomeArquivo')).toBe(true);
+    expect(validarPayloadConsolidados([registro]).type).toBe('invalid');
+  });
+  it('rejeita propriedade ausente', () => {
+    const registro = Object.fromEntries(
+      Object.entries(registroCompleto()).filter(([key]) => key !== 'nomeArquivo')
+    );
+    expect(validarPayloadConsolidados([registro]).type).toBe('invalid');
+  });
+  it.each([7, {}, false])('rejeita nomeArquivo invalido: %p', nomeArquivo => {
     const registro = registroCompleto({ nomeArquivo });
-    if (nomeArquivo === undefined) {
-      const registroSemNome = Object.fromEntries(
-        Object.entries(registro).filter(([key]) => key !== 'nomeArquivo')
-      );
-      expect(validarPayloadConsolidados([registroSemNome]).type).toBe('invalid');
-      return;
-    }
     expect(validarPayloadConsolidados([registro]).type).toBe('invalid');
   });
 });
@@ -108,10 +112,26 @@ describe('H08', () => {
     '2026-12-15T10:20+03:00', '', ' ', null, 1
   ])('rejeita LocalDateTime invalido %p', value => expect(validarLocalDateTime(value)).toBe(false));
   it('normaliza campos temporais ausentes e null', () => {
-    expect(validarPayloadConsolidados([registroCompleto({
+    const comNulos = registroCompleto({
       dataHoraProcessamento: null,
       dataHoraSituacao: null
-    })]).type).toBe('valid');
+    });
+    expect(validarPayloadConsolidados([comNulos]).type).toBe('valid');
+
+    const semTemporais = Object.fromEntries(
+      Object.entries(registroCompleto()).filter(([key]) =>
+        key !== 'dataHoraProcessamento' && key !== 'dataHoraSituacao'
+      )
+    );
+    expect(validarPayloadConsolidados([semTemporais]).type).toBe('valid');
+  });
+  it('rejeita campos temporais com undefined explicito', () => {
+    expect(validarPayloadConsolidados([registroCompleto({
+      dataHoraProcessamento: undefined
+    })]).type).toBe('invalid');
+    expect(validarPayloadConsolidados([registroCompleto({
+      dataHoraSituacao: undefined
+    })]).type).toBe('invalid');
   });
 });
 
@@ -123,7 +143,7 @@ describe('H09', () => {
   it.each([
     '2026-12-15T10:20', '24:00', '10:60', '10:20:60',
     '10:20.123', '10:20:30.1234567890', '10:20Z',
-    '10:20+03:00', '', ' ', null, 1
+    '10:20+03:00', '', ' ', null, 1, undefined
   ])('rejeita LocalTime invalido %p', value => expect(validarLocalTime(value)).toBe(false));
 });
 
@@ -148,11 +168,29 @@ describe('H11', () => {
       error: { kind: 'contract', reason: 'duplicate-id', index: 1, field: 'id' }
     });
   });
+  it('rejeita o payload completo quando valido vem seguido de invalido', () => {
+    expect(validarPayloadConsolidados([
+      registroCompleto({ id: 1 }),
+      registroCompleto({ id: 0 })
+    ]).type).toBe('invalid');
+  });
+  it('rejeita o payload completo quando invalido vem seguido de valido', () => {
+    expect(validarPayloadConsolidados([
+      registroCompleto({ id: 0 }),
+      registroCompleto({ id: 1 })
+    ]).type).toBe('invalid');
+  });
 });
 
 describe('H12', () => {
   it.each([0, -1, Number.MAX_SAFE_INTEGER, null])('aceita convenio %p', convenio => {
     expect(validarPayloadConsolidados([registroCompleto({ convenio })]).type).toBe('valid');
+  });
+  it('aceita convenio ausente', () => {
+    const registro = Object.fromEntries(
+      Object.entries(registroCompleto()).filter(([key]) => key !== 'convenio')
+    );
+    expect(validarPayloadConsolidados([registro]).type).toBe('valid');
   });
   it.each([1.5, NaN, Infinity, -Infinity, Number.MAX_SAFE_INTEGER + 1, '123', undefined])(
     'rejeita convenio invalido %p',
@@ -163,6 +201,12 @@ describe('H12', () => {
 describe('H13', () => {
   it.each([0, -1, 2147483647, -2147483648, null])('aceita sequencial %p', sequencial => {
     expect(validarPayloadConsolidados([registroCompleto({ sequencial })]).type).toBe('valid');
+  });
+  it('aceita sequencial ausente', () => {
+    const registro = Object.fromEntries(
+      Object.entries(registroCompleto()).filter(([key]) => key !== 'sequencial')
+    );
+    expect(validarPayloadConsolidados([registro]).type).toBe('valid');
   });
   it.each([2147483648, -2147483649, 1.5, NaN, Infinity, '7', undefined])(
     'rejeita sequencial invalido %p',
@@ -187,6 +231,10 @@ describe('H14', () => {
   it.each([7, false, {}])('rejeita texto opcional invalido %p', value => {
     expect(validarPayloadConsolidados([registroCompleto({ tipoArquivo: value })]).type).toBe('invalid');
   });
+  it.each(['tipoArquivo', 'situacao'])('rejeita propriedade %s com undefined explicito', field => {
+    const registro = registroCompleto({ [field]: undefined });
+    expect(validarPayloadConsolidados([registro]).type).toBe('invalid');
+  });
 });
 
 describe('H15', () => {
@@ -194,6 +242,8 @@ describe('H15', () => {
     const resultado = validarPayloadConsolidados([
       registroCompleto({
         extra: 'ignorar',
+        constructor: 'ignorar',
+        __proto__: 'ignorar',
         sequencial: 8
       })
     ]);
