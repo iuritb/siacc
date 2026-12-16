@@ -94,7 +94,16 @@ describe('C04', () => {
   ];
 
   it.each(casosInvalidos)('rejeita $rotulo', ({ valor }) => {
-    expect(() => validarBaseUrl(valor)).toThrow(ErroTecnicoConsolidado);
+    let erro: unknown;
+    try {
+      validarBaseUrl(valor);
+    } catch (capturado) {
+      erro = capturado;
+    }
+    expect(erro).toBeInstanceOf(ErroTecnicoConsolidado);
+    if (erro instanceof ErroTecnicoConsolidado) {
+      expect(erro.kind).toBe('configuration');
+    }
   });
 });
 
