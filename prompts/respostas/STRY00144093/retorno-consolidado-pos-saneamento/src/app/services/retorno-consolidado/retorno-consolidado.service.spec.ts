@@ -1,4 +1,4 @@
-retorno-consolidado.service.spec.tsimport { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { RETORNO_CONSOLIDADO_HTTP_CONFIG } from '../../features/retorno-consolidado/config/retorno-consolidado-http.config';
@@ -27,10 +27,23 @@ describe('RetornoConsolidadoService', () => {
   afterEach(() => http.verify());
 
   describe('S01', () => {
-    it('não executa requisição antes de subscribe', () => {
-      service.consultarPorData('2026-12-15');
-      service.baixarPorId(1);
+    it('não executa consulta nem download antes de subscribe', () => {
+      let consultaSincrona = false;
+      let downloadSincrono = false;
+      const consulta = service.consultarPorData('2026-12-15');
+      const download = service.baixarPorId(1);
+      consultaSincrona = true;
+      downloadSincrono = true;
+      expect(consultaSincrona).toBe(true);
+      expect(downloadSincrono).toBe(true);
       http.expectNone(() => true);
+      http.expectNone(() => true);
+      consulta.subscribe();
+      download.subscribe();
+      http.expectOne('https://example.invalid/batch/consulta/consolidado/2026-12-15')
+        .flush([]);
+      http.expectOne('https://example.invalid/batch/consulta/consolidado/1/download')
+        .flush(new Blob(['cnab']));
     });
   });
 
@@ -72,31 +85,50 @@ describe('RetornoConsolidadoService', () => {
       });
       const invalidService = TestBed.inject(RetornoConsolidadoService);
       const invalidHttp = TestBed.inject(HttpTestingController);
+      let consultaErro: unknown;
+      let downloadErro: unknown;
       invalidService.consultarPorData('2026-12-15').subscribe({
-        error: error => expect(error).toBeInstanceOf(ErroTecnicoConsolidado)
+        error: error => consultaErro = error
       });
       invalidService.baixarPorId(1).subscribe({
-        error: error => expect(error).toBeInstanceOf(ErroTecnicoConsolidado)
+        error: error => downloadErro = error
       });
-      http.verify();
+      expect(consultaErro).toBeInstanceOf(ErroTecnicoConsolidado);
+      expect(downloadErro).toBeInstanceOf(ErroTecnicoConsolidado);
+      if (consultaErro instanceof ErroTecnicoConsolidado) {
+        expect(consultaErro.kind).toBe('configuration');
+      }
+      if (downloadErro instanceof ErroTecnicoConsolidado) {
+        expect(downloadErro.kind).toBe('configuration');
+      }
       invalidHttp.verify();
     });
   });
 
   describe('S05', () => {
     it('rejeita data inválida sem requisição', () => {
-      service.consultarPorData('2026-02-29').subscribe({
-        error: error => expect(error).toBeInstanceOf(ErroTecnicoConsolidado)
-      });
+      const observable = service.consultarPorData('2026-02-29');
+      http.expectNone(() => true);
+      let erro: unknown;
+      observable.subscribe({ error: value => erro = value });
+      expect(erro).toBeInstanceOf(ErroTecnicoConsolidado);
+      if (erro instanceof ErroTecnicoConsolidado) {
+        expect(erro.kind).toBe('argument');
+      }
       http.expectNone(() => true);
     });
   });
 
   describe('S06', () => {
     it('rejeita id inválido sem requisição', () => {
-      service.baixarPorId(0).subscribe({
-        error: error => expect(error).toBeInstanceOf(ErroTecnicoConsolidado)
-      });
+      const observable = service.baixarPorId(0);
+      http.expectNone(() => true);
+      let erro: unknown;
+      observable.subscribe({ error: value => erro = value });
+      expect(erro).toBeInstanceOf(ErroTecnicoConsolidado);
+      if (erro instanceof ErroTecnicoConsolidado) {
+        expect(erro.kind).toBe('argument');
+      }
       http.expectNone(() => true);
     });
   });
@@ -146,12 +178,13 @@ describe('RetornoConsolidadoService', () => {
       expect(erro?.status).toBe(status);
     });
 
-    it('propaga HttpErrorResponse no download', () => {
+    it.each([400, 403, 404, 500])('propaga HttpErrorResponse no download status %i', status => {
       let erro: HttpErrorResponse | undefined;
       service.baixarPorId(12).subscribe({ error: value => erro = value });
       http.expectOne('https://example.invalid/batch/consulta/consolidado/12/download')
-        .flush(null, { status: 404, statusText: 'Nao encontrado' });
-      expect(erro?.status).toBe(404);
+        .flush(null, { status, statusText: 'Erro' });
+      expect(erro).toBeInstanceOf(HttpErrorResponse);
+      expect(erro?.status).toBe(status);
     });
   });
 
@@ -172,23 +205,44 @@ describe('RetornoConsolidadoService', () => {
   });
 
   describe('S12', () => {
-    it('unsubscribe cancela requisição pendente', () => {
+    it('unsubscribe cancela requisição pendente da consulta', () => {
       const subscription = service.consultarPorData('2026-12-15').subscribe();
       const request = http.expectOne('https://example.invalid/batch/consulta/consolidado/2026-12-15');
       subscription.unsubscribe();
       expect(request.cancelled).toBe(true);
     });
+    it('unsubscribe cancela requisição pendente do download', () => {
+      let proximaEmissao = false;
+      const subscription = service.baixarPorId(14).subscribe({
+        next: () => proximaEmissao = true
+      });
+      const request = http.expectOne('https://example.invalid/batch/consulta/consolidado/14/download');
+      subscription.unsubscribe();
+      expect(request.cancelled).toBe(true);
+      expect(proximaEmissao).toBe(false);
+    });
   });
 
   describe('S13', () => {
-    it('duas inscrições independentes produzem duas requisições', () => {
-      const observable = service.consultarPorData('2026-12-15');
-      observable.subscribe();
-      observable.subscribe();
-      const requests = http.match(
+    it('duas inscrições independentes de consulta produzem duas requisições concluídas', () => {
+      const observableConsulta = service.consultarPorData('2026-12-15');
+      observableConsulta.subscribe();
+      observableConsulta.subscribe();
+      const consultas = http.match(
         'https://example.invalid/batch/consulta/consolidado/2026-12-15'
       );
-      expect(requests.length).toBe(2);
+      expect(consultas.length).toBe(2);
+      consultas.forEach(request => request.flush([]));
+    });
+    it('duas inscrições independentes de download produzem duas requisições concluídas', () => {
+      const observableDownload = service.baixarPorId(15);
+      observableDownload.subscribe();
+      observableDownload.subscribe();
+      const downloads = http.match(
+        'https://example.invalid/batch/consulta/consolidado/15/download'
+      );
+      expect(downloads.length).toBe(2);
+      downloads.forEach(request => request.flush(new Blob(['cnab'])));
     });
   });
 });
