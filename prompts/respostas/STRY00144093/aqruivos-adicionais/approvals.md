@@ -243,6 +243,41 @@ limitada às operações de consulta e download previstas no contrato.
 | A5 | Pendente |
 | A6 | Antecipada para execução; validação integral ainda não comprovada |
 
+### Registro das correções funcionais CF-01 a CF-06 — 16/12/2026
+
+**HU:** STRY00144093
+
+**Atividade:** correções consolidadas após a execução funcional no host SIACC DES.
+
+**Escopo autorizado:** aproveitar a implementação existente e corrigir somente
+autenticação/credenciais, autorização da aba, controles de simulação, consulta
+automática, largura da feature e integração real.
+
+**Correções registradas:**
+
+- Consulta consolidada e download passaram a solicitar credenciais HTTP com
+  `withCredentials: true`, sem criar mecanismo paralelo de autenticação e sem
+  adicionar tokens ou credenciais ao código.
+- A validação de `ACC_MATRIZ` passou a reutilizar o utilitário compartilhado,
+  com contexto ausente ou inválido resultando em acesso negado.
+- A aba Consolidados utiliza o mesmo contexto do utilitário compartilhado da
+  feature e sai da aba após resposta 403, permanecendo também invisível sem
+  `ACC_MATRIZ`.
+- Os controles de simulação foram removidos da interface funcional.
+- A consulta passa a ocorrer ao abrir a aba; alteração da data e atualização
+  manual também consultam.
+- A feature passou a ocupar a largura útil local e as tabelas/card passaram a
+  usar largura de 100%.
+
+**Preservações:**
+
+- Nenhum endpoint, regra de backend ou operação mutável foi alterado.
+- Não foi removida a infraestrutura de simulação nem alterado o artefato produtivo.
+- Não foi declarada integração integral com o backend.
+- A4 permanece em andamento.
+- A5 não foi iniciada.
+- A6 permanece pendente de evidência real conclusiva.
+
 ### Registro técnico pós-SR-B em 16/12/2026
 
 A execução técnica do segundo momento SR-B foi concluída com o escopo autorizado:
