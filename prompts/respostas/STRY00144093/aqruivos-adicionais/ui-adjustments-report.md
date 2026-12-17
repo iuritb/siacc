@@ -1,34 +1,33 @@
-# Relatório dos ajustes de interface — STRY00144093
+# Relatório dos refinamentos UI-06 a UI-08 — STRY00144093
 
-## 1. Contexto e objetivo
+## 1. Objetivo e escopo
 
-Esta atividade implementou os ajustes complementares UI-01 a UI-05 da HU STRY00144093,
-preservando o transporte fetch, autenticação, endpoints, download binário e os fluxos legados
-de Remessas já validados na atividade 37.
+Implementados os ajustes complementares UI-06, UI-07 e UI-08 sobre a funcionalidade
+Retorno Consolidado, preservando a integração real, a paginacao, a seleção, o card e os
+comportamentos legados de Remessas.
 
-Estado técnico: **AJUSTES DE INTERFACE IMPLEMENTADOS — APTOS À VALIDAÇÃO FUNCIONAL**.
+Estado tecnico: **AJUSTES COMPLEMENTARES IMPLEMENTADOS — APTOS À VALIDAÇÃO FUNCIONAL**.
 A aprovação técnica definitiva e o encerramento formal de A4, A5 e A6 permanecem pendentes.
 
-## 2. Estado inicial do repositório
+## 2. Estado inicial do repositorio
 
 - Branch: `feat/prototipo-consolidado`.
-- HEAD inicial desta retomada: `67c65999`.
+- HEAD inicial da atividade: `c4f5cb0f`.
 - Estado Git inicial: limpo.
-- Alterações posteriores foram preservadas.
-- Não houve commit, push, instalação de dependências ou alterações destrutivas.
+- Não houve alterações preexistentes nao preservadas.
+- Não houve commit, push, instalação de dependencias ou operações destrutivas.
 
-## 3. Investigação técnica
+## 3. Investigação tecnica
 
-Foram utilizadas as implementações existentes de:
+Foram preservados:
 
-- componente pai [RelatorioRemessaComponent](/src/app/pages/relatorioremessa/relatorioremessa.component.ts);
-- feature [RetornoConsolidadoComponent](/src/app/features/retorno-consolidado/presentation/retorno-consolidado.component.ts);
-- store [RetornoConsolidadoStore](/src/app/features/retorno-consolidado/application/store/retorno-consolidado.store.ts);
-- transporte fetch já existente;
-- Angular Material table/paginator já utilizado no projeto;
-- autorização por `ACC_MATRIZ`.
-
-Não foram alterados URLs, headers, credenciais, endpoints ou contrato HTTP.
+- datepicker SIDSC existente no cabeçalho;
+- componente pai `RelatorioRemessaComponent`;
+- componente `RetornoConsolidadoComponent`;
+- Store de Consolidados;
+- Angular Material table e paginator;
+- timer e estados legados de Remessas;
+- transporte fetch, autorizacao ACC_MATRIZ e download binario.
 
 ## 4. Arquivos modificados
 
@@ -37,203 +36,183 @@ Não foram alterados URLs, headers, credenciais, endpoints ou contrato HTTP.
 - `src/app/pages/relatorioremessa/relatorioremessa.component.spec.ts`
 - `src/app/features/retorno-consolidado/presentation/retorno-consolidado.component.ts`
 - `src/app/features/retorno-consolidado/presentation/retorno-consolidado.component.html`
-- `src/app/features/retorno-consolidado/presentation/retorno-consolidado.component.scss`
 - `src/app/features/retorno-consolidado/presentation/retorno-consolidado.component.spec.ts`
-- `src/app/features/retorno-consolidado/application/store/retorno-consolidado.store.ts`
-- `src/app/features/retorno-consolidado/application/store/retorno-consolidado.store.spec.ts`
 - `docs/work-items/STRY00144093/approvals.md`
 - `docs/work-items/STRY00144093/requirements-analysis-v0.4.md`
-- `docs/work-items/STRY00144093/ui-adjustments-report.md`
+- `docs/work-items/STRY00144093/ui-refinement-report.md`
 
-As evidências LCOV e XML também foram atualizadas pelo Jest.
+Os artefatos LCOV e XML foram regenerados pelas execucoes Jest.
 
-## 5. Implementação de UI-01
+## 5. Implementacao UI-06
 
-Foi mantido um único formulário superior no Relatorio de Remessas. A data é compartilhada entre
-Remessas e Consolidados por `dataConsultaConsolidado`.
+A coluna Tipo de Remessa passa a exibir diretamente `item.tipoArquivo`.
+CNAB-750, CNAB-150 e outros valores validos retornados pelo backend são apresentados
+sem mapeamento artificial.
 
-O pai decide a aba ativa por `tabGroup.selectedIndex`:
+Valores nulos ou ausentes continuam apresentados como Informação indisponível.
+O campo não é extraído do nome do arquivo e o modelo DTO não foi alterado.
 
-- aba Remessas: consulta o fluxo legado;
-- aba Consolidados: atualiza a data da Store e consulta uma única vez;
-- aba não autorizada: não inicia consulta.
+## 6. Implementacao UI-07
 
-Os controles próprios de data e Atualizar foram removidos do componente Consolidado.
+O datepicker SIDSC unico continua no cabeçalho. O pai mantém estados independentes:
 
-## 6. Implementação de UI-02
+- `dataFiltro`: data legada de Remessas;
+- `dataFiltroConsolidado`: data independente de Consolidados.
 
-A tabela foi convertida para o padrão Angular Material já utilizado no projeto. Foram mantidas,
-nesta ordem:
+A propriedade visual apresentada pelo datepicker é derivada da aba ativa.
+A data de Remessas permanece restaurada pelo fluxo legado.
+A data de Consolidados inicia no dia atual e não sobrescreve a data de Remessas.
 
-1. Tipo de Remessa.
-2. Arquivo.
-3. Convênio.
-4. Sequencial.
-5. Data/Hora Situação.
+Ao alterar cada aba:
 
-O cabeçalho usa o padrão visual de Remessas. O nome do arquivo tem truncamento controlado,
-tooltip semântico pelo `aria-label` e largura responsiva local.
+- Remessas atualiza e consulta exclusivamente a data de Remessas;
+- Consolidados atualiza e consulta exclusivamente a data de Consolidados;
+- o botão Atualizar consulta somente a aba ativa;
+- alternancia não consulta a outra aba;
+- a consulta montada no primeiro acesso e as trocas subsequentes foram controladas
+  para evitar duplicidade.
 
-## 7. Implementação de UI-03
+## 7. Implementacao UI-08
 
-A Store implementa paginação local:
+Os checkboxes Interação e Automático são renderizados somente quando a aba Remessas
+esta ativa.
 
-- página inicial: 10 registros;
-- opções: 10, 25 e 50;
-- quantidade total apresentada pelo MatPaginator;
-- mudança de página e tamanho não executa HTTP;
-- nova consulta reinicia a primeira página;
-- página final incompleta é limitada pelo tamanho da lista.
+O timer de atualização automática não consulta Remessas enquanto a aba Consolidado
+esta ativa. Os estados `editMode` e `autoRefresh` são preservados e restaurados ao
+retornar para Remessas.
 
-## 8. Implementação de UI-04
+## 8. Preservação de UI-02 a UI-05
 
-A seleção continua identificada pelo ID. Toda a linha recebe destaque visual e indicação
-`aria-selected`. Enter e Espaço selecionam uma linha.
+Preservados:
 
-A seleção persiste ao navegar entre páginas enquanto o registro continua no resultado atual.
-Nova consulta limpa seleção e card. Download não propaga clique para seleção da linha.
-
-## 9. Implementação de UI-05
-
-A seleção usa `ngAfterViewChecked` para aguardar a disponibilidade do card no DOM.
-`scrollIntoView` é chamado uma única vez após seleção explícita. O comportamento respeita
-`prefers-reduced-motion`.
-
-Não ocorre rolagem em paginação, carregamento, consulta automática ou clique exclusivo no download.
-
-## 10. Tratamento visual dos dados
-
-- datas: `DD/MM/YYYY`;
-- horas: `HH:mm:ss`;
-- frações de segundo removidas da interface;
-- valores originais preservados no modelo;
-- `dataHoraSituacao` apresenta somente hora;
-- `dataHoraProcessamento` separa data e hora sem conversão de fuso;
-- Tipo de Remessa permanece "Informação indisponível";
-- campos nulos não são inventados;
-- `RETORNADO` permanece `RETORNADO`.
-
-## 11. Preservação da integração real
-
-Foi preservado o transporte fetch validado na atividade 37, incluindo autorização,
-cancelamento, respostas obsoletas, 403 e download binário.
-
-Nenhum endpoint, header, credencial ou DTO foi alterado para estes ajustes.
-
-## 12. Preservação de Remessas
-
-Os controles Interação e Automático permanecem intactos.
-Alteração de data e botão Atualizar continuam consultando Remessas quando esta aba está ativa.
-Nenhum efeito novo foi atribuído a esses controles em Consolidados.
-
-## 13. Testes implementados
-
-Foram ampliados os testes comportamentais do componente pai, Store e componente Consolidado:
-
-- formulário próprio removido;
-- data compartilhada;
-- aba ativa;
-- ausência de consulta duplicada;
-- paginação local;
-- reset da página;
-- formatação temporal;
-- seleção por teclado;
+- tabela Angular Material;
+- cinco colunas e largura responsiva;
+- paginacao local 10/25/50;
+- seleção pelo ID e destaque da linha;
+- card condicionado à seleção;
+- rolagem suave após seleção explicita;
 - download independente da seleção;
-- persistência de seleção;
-- rolagem suave e movimento reduzido;
-- ausência de rolagem sem card;
-- estados vazio, carregamento, erro e autorização.
+- formatação temporal sem frações.
 
-## 14. Resultados dos testes direcionados
+## 9. Preservação da integração real
 
-- Store Consolidado: passou.
-- Componente Consolidado: 24 testes passaram.
-- Componente pai: passou.
-- Cobertura direcionada do componente Consolidado:
-  statements 96,07%;
-  branches 85,18%;
-  functions 100%;
-  lines 96,07%.
+Não foram alterados transporte fetch, URLs, headers, autenticação, endpoints, DTO,
+download binario, cancelamento por AbortController ou tratamento de 403.
 
-## 15. Resultados da suíte integral
+## 10. Preservacao de Remessas
+
+O fluxo legado de restauracao de data, consulta, Interação e Automático foi preservado.
+O timer verifica a aba ativa antes de executar `loadData`.
+
+## 11. Testes direcionados
+
+Componente Consolidado: 29 testes novos ou atualizados passaram.
+Componente pai: 126 testes passaram.
+Cobertura direcionada combinada: os componentes implementaram os ajustes solicitados
+sem falhas; a execução parcial mantem o componente pai abaixo de 80%.
+
+Cobertura direcionada do componente Consolidado:
+
+- statements: 96,22%;
+- branches: 85,18%;
+- functions: 100%;
+- lines: 96,22%.
+
+## 12. Regressão integral
 
 - Suítes: 162 aprovadas de 162;
-- Testes: 3011 aprovados de 3011;
-- Cobertura global Jest:
-  statements 84,09%;
-  branches 74,73%;
-  functions 81,73%;
-  lines 84,80%.
+- Testes: 3019 aprovados de 3019.
 
-## 16. Cobertura individual
+Cobertura global final:
+
+- statements: 84,10%;
+- branches: 74,75%;
+- functions: 81,75%;
+- lines: 84,81%.
+
+## 13. Cobertura individual
 
 - Store Consolidado: 98,94% statements, 85% branches, 100% functions, 98,93% lines;
-- componente Consolidado TS: 96,07% statements, 85,18% branches, 100% functions, 96,07% lines;
+- componente Consolidado TS: 96,22% statements, 85,18% branches, 100% functions, 96,22% lines;
 - componente Consolidado HTML: 100% em todas as métricas;
-- componente pai legado:
-  67,54% statements, 66,42% branches, 58,49% functions, 67,35% lines.
+- componente pai:
+  68,32% statements, 67,56% branches, 60% functions, 68,19% lines.
 
-A lacuna do componente pai é histórica em responsabilidades legadas e permanece abaixo de 80%.
-Os novos fluxos de data compartilhada foram cobertos pelos testes do arquivo.
+A pendência histórica do componente pai permanece abaixo do minimo informativo de 80%.
+Não foi ampliado o escopo para refatorar responsabilidades legadas.
 
-## 17. Resultados dos builds
+## 14. Compilação e builds
 
 - `npx --no-install tsc --noEmit -p tsconfig.app.json`: aprovado;
 - `npx --no-install tsc --noEmit -p tsconfig.spec.json`: aprovado;
 - `npm run ng -- build`: aprovado;
 - `npm run build:single-spa:siacc-pixautomatico-frontend`: aprovado.
 
-Ambos os builds emitiram aviso histórico de bundle acima do orçamento de 2 MB.
+Os builds mantiveram o aviso histórico de bundle acima do orçamento de 2 MB.
 
-## 18. Integridade das evidências
+## 15. Integridade dos artefatos
 
-- LCOV: 339975 bytes;
-- LCOV SHA-256: `7611717DD7A2E6E03410A7AA7EA4AD3CC694658EA40FC8E3662BE0DD7C5BB9AB`;
-- XML Sonar: 434642 bytes;
-- XML SHA-256: `0848EE50398713E1CF1E8DAEF824E8B6AA5A42BC8DF14E576A95A8DDDE88D0FE`;
-- XML possui raiz `testExecutions` e não contém caracteres NUL.
+LCOV:
 
-## 19. Matriz de rastreabilidade
+- tamanho: 340555 bytes;
+- SHA-256:
+  `787E73CD3E8E612833561740D12D3CEE1B3E795CF43540E764747BE601A34BA2`;
+- registros SF: 346;
+- registros end_of_record: 346;
+- ausência de U+0000: confirmada.
 
-| ID | Implementação | Evidência |
+XML Sonar:
+
+- tamanho: 435535 bytes;
+- SHA-256:
+  `454A3E90719A67A565366C1BAE75B9360DAD83C6522E16EB9A04ADE9DD278538`;
+- raiz sintática: `testExecutions`;
+- sintaxe XML válida;
+- ausência de U+0000: confirmada.
+
+## 16. Matriz de rastreabilidade
+
+| ID | Implementacao | Evidencia |
 |---|---|---|
-| UI-01 | Data compartilhada no pai e Store | pai/spec, Store/spec |
-| UI-02 | tabela MatTable com cinco colunas | componente HTML/spec |
-| UI-03 | paginação local MatPaginator | Store/spec e componente/spec |
-| UI-04 | seleção por ID, teclado e destaque | Store/spec e componente/spec |
-| UI-05 | scroll após renderização do card | componente/spec |
+| UI-06 | `tipoArquivo` na tabela e card | spec do componente |
+| UI-07 | data independente por aba e datepicker único | pai/spec |
+| UI-08 | checkboxes exclusivos de Remessas | pai/html/spec |
 
-## 20. Pendências e ressalvas
+## 17. Pendencias e ressalvas
 
+- cobertura do componente pai permanece historicamente abaixo de 80%;
 - validação funcional no host autenticado;
-- confirmação de dados reais;
-- confirmação visual final no Figma;
-- aprovação técnica A4;
-- revisão independente;
-- A5;
-- integração real conclusiva A6;
-- lacuna histórica de cobertura do componente pai;
-- divergências D01 a D06 preservadas.
+- confirmação visual no Figma;
+- aprovação técnica definitiva;
+- revisão técnica independente;
+- A5 e validação real A6 pendentes.
 
-## 21. Roteiro de validação manual
+## 18. Roteiro de validação funcional
 
-1. Abrir Relatório de Remessas com usuário ACC_MATRIZ.
-2. Confirmar que existe somente um formulário de data no cabeçalho.
-3. Alterar data na aba Remessas e confirmar consulta da aba ativa.
-4. Alternar para Consolidados e confirmar consulta pela mesma data.
-5. Confirmar cinco colunas e paginação de 10, 25 e 50.
-6. Navegar entre páginas sem novas requisições.
-7. Selecionar linha com mouse e com teclado.
-8. Confirmar destaque da linha, atualização do card e rolagem.
-9. Clicar exclusivamente no link de download e confirmar que não ocorre seleção nem rolagem.
-10. Perder autorização ou receber 403 e confirmar retorno seguro à aba Remessas.
-11. Testar CNAB-750 e CNAB-150 com dados reais apenas no ambiente autorizado.
+1. Abrir Remessas e alterar a data.
+2. Confirmar que Remessas consulta a data alterada.
+3. Alternar para Consolidados e confirmar que a data do consolidado aparece.
+4. Alternar sucessivamente e confirmar a preservação das duas datas.
+5. Alterar a data de Consolidados e confirmar ausência de consulta em Remessas.
+6. Selecionar CNAB-750, CNAB-150 e outro valor válido e confirmar exibição.
+7. Confirmar que Interação e Automático desaparecem em Consolidados.
+8. Confirmar que os estados dos checkboxes são restaurados em Remessas.
+9. Validar download, paginação, seleção, card e rolagem.
 
-## 22. Parecer técnico conclusivo
+## 19. Correção posterior do datepicker
 
-Os ajustes UI-01 a UI-05 foram implementados de forma integrada, sem alterar transporte,
-contratos ou regras de Remessas.
+Foi reforçado o controle da aba ativa por `abaAtivaIndex` no componente pai. O índice não
+depende mais exclusivamente da atualização assíncrona do `tabGroup`; a troca define
+imediatamente a aba ativa e evita consultas duplicadas por eventos repetidos.
 
-**AJUSTES DE INTERFACE IMPLEMENTADOS — APTOS À VALIDAÇÃO FUNCIONAL.**
+O datepicker usa a data de Remessas ou de Consolidados conforme `abaAtivaIndex` e cada
+alteração consulta exclusivamente a aba ativa.
 
-Esta conclusão não autoriza encerramento de A4, aprovação técnica definitiva, A5 ou A6.
+## 20. Parecer tecnico conclusivo
+
+Os ajustes complementares UI-06 a UI-08 foram implementados com preservação da arquitetura,
+do transporte HTTP e dos ajustes anteriores.
+
+**AJUSTES COMPLEMENTARES IMPLEMENTADOS — APTOS À VALIDAÇÃO FUNCIONAL**.
+
+A aprovação definitiva, A5 e a validação real A6 permanecem pendentes.
