@@ -243,6 +243,39 @@ limitada às operações de consulta e download previstas no contrato.
 | A5 | Pendente |
 | A6 | Antecipada para execução; validação integral ainda não comprovada |
 
+### Registro da integração definitiva — 17/12/2026
+
+**HU:** STRY00144093
+
+**Atividade:** integração definitiva do transporte HTTP de Consolidados.
+
+**Decisão técnica registrada:**
+
+- O transporte oficial existente das consultas funcionais de Remessas foi
+  identificado como `fetch`.
+- `RetornoConsolidadoService` passou a usar `fetch` para consulta e download.
+- `withCredentials: true` foi removido porque não adiciona Authorization
+  Bearer e não é parte do transporte observado nas chamadas funcionais.
+- Nenhum Bearer foi extraído de `tokenParsed`, fixado no código ou propagado
+  manualmente. `tokenParsed` continua sendo utilizado somente para perfil.
+- O cancelamento foi preservado por `AbortController` e os contratos reativos
+  da feature permaneceram como `Observable`.
+
+**Estado das ressalvas:**
+
+| Ressalva | Estado |
+|---|---|
+| RI-01 — autenticação HTTP real comprovada | Correção implementada; prova real pendente no host |
+| RI-02 — withCredentials incompatível | Resolvida por remoção da configuração |
+| RI-03 — cobertura do componente pai | Pendente; testes comportamentais adicionados |
+| RI-04 — correções dependem de execução real | Pendente de validação no host |
+
+**Preservações:**
+
+- A4, A5 e a aprovação formal de A6 permanecem pendentes.
+- Nenhum backend, endpoint ou operação mutável foi alterado.
+- Não houve commit, push ou publicação.
+
 ### Registro das correções funcionais CF-01 a CF-06 — 16/12/2026
 
 **HU:** STRY00144093

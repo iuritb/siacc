@@ -21,9 +21,9 @@ Após a execução funcional no host DES, foram realizadas correções consolida
 CF-01 a CF-06. A ausência do header `Authorization` foi investigada, mas não
 foi considerada prova isolada da causa do HTTP 403. O mecanismo efetivo
 adotado foi preservado: o fluxo já usa o contexto de autenticação do host e
-session storage do frontend; as chamadas consolidadas passaram a transportar
-credenciais pelo HttpClient com `withCredentials: true`, sem Bearer fixo,
-tokens inseridos no código ou mecanismo paralelo.
+session storage do frontend. As chamadas consolidadas passaram a usar o mesmo
+transporte `fetch` das chamadas funcionais, sem Bearer fixo, tokens inseridos
+no código ou mecanismo paralelo. `withCredentials` não ficou ativo.
 
 ## 2. Autorização para antecipação de A6
 
@@ -63,7 +63,9 @@ O frontend compõe as URLs por meio de
 - Formato esperado da data: `yyyy-MM-dd`.
 - Download solicitado com `observe: response` e `responseType: blob`.
 - Não existe interceptor global encontrado que adicione Bearer ou outro token
-  às requisições desta funcionalidade.
+às requisições desta funcionalidade.
+- Não existe no repositório uma chave raw do access token acessível ao
+microfrontend.
 
 ## 6. Confirmação da desativação da simulação
 
@@ -158,9 +160,17 @@ causa do 403.
 
 A investigação não encontrou evidência suficiente para atribuir o bloqueio a
 token ausente, perfil incorreto, cookie SSO, configuração CORS, gateway ou
-backend publicado. As correções adotaram o transporte credenciado pelo
-HttpClient (`withCredentials: true`) e ocultaram a feature para contexto sem
-Matiz ou após 403, sem contornar a segurança.
+backend publicado.
+
+A diferença concreta comprovada pelas capturas é a presença do Bearer na
+consulta funcional de Remessas e sua ausência na chamada anterior de
+Consolidados. O repositório não contém o access token raw nem intercepta as
+chamadas Remessas no código disponível.
+
+Foi adotado o mesmo transporte `fetch` usado por Remessas. `withCredentials`
+foi removido, pois não adiciona Bearer por si só. Esta decisão não confirma
+por si só o Bearer real de Consolidados no host; a execução autenticada
+continua pendente.
 
 ## 11. Avaliação das divergências D01 a D06
 
@@ -179,9 +189,9 @@ Nenhuma divergência foi declarada resolvida.
 
 Foram realizadas correções diretamente relacionadas aos problemas funcionais:
 
-- CF-01: consultas e downloads consolidados passaram a usar
-  `withCredentials: true` no `HttpClient`. Não foi criado bearer fixo nem
-  mecanismo paralelo de autenticação.
+- CF-01: consultas e downloads consolidados passaram a usar `fetch`, alinhado
+  às chamadas funcionais existentes. `withCredentials` foi removido e não foi
+  criado bearer fixo nem mecanismo paralelo de autenticação.
 - CF-02: componente pai e Store passaram a reutilizar uma validação segura de
   `ACC_MATRIZ`. Contexto ausente, inválido ou sem Matriz não exibe ou inicia a
   funcionalidade. O pai volta à aba Remessas após 403.
@@ -192,6 +202,10 @@ Foram realizadas correções diretamente relacionadas aos problemas funcionais:
   local de 100%, preservando rolagem e responsividade.
 - CF-06: a integração continua dependente de evidência real autenticada;
   não foram fabricados registros, downloads ou CNAB.
+ - Transporte definitivo: `RetornoConsolidadoService` passou de `HttpClient`
+   para `fetch`, alinhado às chamadas funcionais de Remessas.
+ - `withCredentials: true` foi removido.
+ - Cancelamento passou a usar `AbortController` propagado pela Store e Query.
 
 ## 13. Arquivos alterados
 
@@ -219,26 +233,29 @@ Compilações:
   registrado anteriormente.
 - `npm run build:single-spa:siacc-pixautomatico-frontend`: aprovado.
 
-Testes direcionados: todas as specs diretamente afetadas passaram após a
-última correção; os 34 testes das duas specs finais passaram, com thresholds
-globais aplicáveis somente à seleção parcial desativados pelo contexto
-integral.
+Testes direcionados:
 
-Regressão integral: 162 suites e 3014 testes aprovados.
+- 3 suites do transporte, Query e Store: aprovadas.
+- Serviço HTTP: 14 testes aprovados.
+- Cobertura individual do serviço: 96,42% statements, 92,85% branches,
+  100% functions e 96,29% lines.
+
+Regressão integral: 162 suites e 2999 testes aprovados.
 
 Cobertura global Jest:
 
-- Statements: 83.99%.
-- Branches: 74.66%.
+- Statements: 84.03%.
+- Branches: 74.69%.
 - Functions: 81.59%.
-- Lines: 84.68%.
+- Lines: 84.71%.
 
 Cobertura individual relevante:
 
-- Store Consolidado: 98.74% statements, 88.88% branches, 100% functions,
-  98.72% lines.
+- Store Consolidado: 98.84% statements, 88.88% branches, 100% functions,
+  98.83% lines.
 - Componente Consolidado TS/HTML: 100% em todas as métricas.
-- Serviço HTTP Consolidado: 100% statements/functions/lines, 88.88% branches.
+- Serviço HTTP Consolidado: 96,42% statements, 92,85% branches,
+  100% functions e 96,29% lines.
 - Utilitário compartilhado de autorização: 98.36% statements, 96.55%
   branches, 100% functions, 100% lines.
 - Componente pai legado: 66.78% statements, 65.41% branches, 58.09%
@@ -246,9 +263,9 @@ Cobertura individual relevante:
   foram testados; o arquivo permanece com lacunas preexistentes em outras
   responsabilidades legadas.
 
-LCOV: 337658 bytes, sem caracteres NUL.
+LCOV: 338436 bytes, sem caracteres NUL.
 
-XML Sonar: raiz `testExecutions`, 435324 bytes, sem caracteres NUL.
+XML Sonar: raiz `testExecutions`, 433088 bytes, sem caracteres NUL.
 
 Não foi declarado Quality Gate Sonar aprovado.
 
@@ -299,7 +316,7 @@ Não foi declarado Quality Gate Sonar aprovado.
 
 ## 18. Parecer conclusivo
 
-**CORREÇÕES CONCLUÍDAS — VALIDAÇÃO REAL PENDENTE.**
+**INTEGRAÇÃO IMPLEMENTADA — VALIDAÇÃO REAL PARCIAL OU PENDENTE.**
 
 As correções CF-01 a CF-06 foram implementadas e cobertas por testes
 direcionados, mas o HTTP 403 real não teve sua causa conclusivamente
