@@ -1,0 +1,138 @@
+#INTERNO.TODOS
+
+
+
+
+
+
+
+
+
+
+
+
+<Sigla do Projeto – Nome do Projeto>
+
+
+
+Descrição Funcional
+<Nome da Funcionalidade>
+
+
+
+
+<Observações: O texto entre “<”, “>” e exibido em itálico e azul (estilo infoblue) é fornecido para orientar o autor e deverá ser excluído antes da publicação deste documento. Para maiores informações e diretrizes em relação à especificação da descrição funcional, consulte o Guia de Preenchimento da Descrição Funcional. Os itens que não forem aplicáveis devem conter o texto “Não se aplica.”.>
+
+ 
+Histórico de Revisões
+
+Data	Versão	Descrição	Autor
+<dd/mm/aaaa>	1.0	<Descrição da elaboração, revisão ou alteração da Descrição Funcional>.	<Nome da Empresa - Nome do Responsável>
+
+<O histórico de alterações deve ser preenchido de forma que cada registro seja efetuado por uma demanda solicitada pelo gestor, no Portal de Demandas de TI, evitando o registro de alterações técnicas/ortográficas decorrentes de revisões de detalhamento do artefato. No caso de projeto, o registro deverá ocorrer quando surgir uma mudança/desvio. No caso de manutenção, quando houver uma Demanda de Manutenção de Sistema (DMS).
+
+•	Data: A data a ser registrada deve ser a data da conclusão das alterações referente aquela demanda, não impactando no registro de histórico de outras demandas que alterem o mesmo documento em paralelo;
+•	Versão: Incrementar o histórico com uma casa decimal a cada novo registro. Após a versão “1.9”, registrar a versão na próxima unidade, ou seja, “2.0”, depois a versão “2.1” e assim por diante;
+•	Descrição: Registrar apenas as alterações negociais solicitadas pelo gestor. Informar o número do RTC, item alterado e breve resumo da mudança;
+•	Autor: Deve ser preenchido com o nome da Empresa (caso a demanda tenha sido contratada) e com o nome do responsável Caixa (caso a demanda seja alterada internamente).>
+
+
+ 
+Sumário
+1.	Descrição Funcional	4
+2.	Cenários de Negócio	4
+3.	Dados de Entrada e Saída	4
+3.1.	Dados de Entrada	4
+3.2.	Dados de Saída	5
+4.	Referências	5
+
+ 
+<Nome da Descrição Funcional>
+
+<O nome da descrição funcional deve refletir o nome da funcionalidade, ser único, intuitivo e deve identificar com clareza o resultado de valor que ela produz para o negócio. Deve seguir a forma: verbo (infinitivo) + substantivo ou frase.>
+
+
+1.	Descrição Funcional
+<Esta descrição deve conter o que a funcionalidade faz, qual seu objetivo e o resultado esperado ao final da sua execução. >
+
+
+2.	Cenários de Negócio
+
+
+Cenário	Regras de Negócio / Apresentação	Mensagem	Dependência Externa
+<Nome do Cenário>
+DADO que <Estado inicial do sistema>
+QUANDO <Ação a ser realizada no sistema >
+ENTÃO <O que o sistema deve fazer após a ação do Quando>	<Referência à regra de negócio e/ou apresentação>
+<Incluir a referência à regra de negócio e/ou regra de apresentação necessária ao cenário.
+Ex:RN026
+RA002>	<Referência à mensagem>
+<Incluir a referência à mensagem necessária ao cenário.
+Ex: MN023>	<Dependência externa>
+<informar a dependência externa necessária ao cenário. 
+Ex: SISET 
+>
+
+
+
+Cenário	Regras de Negócio / Apresentação	Mensagem	Dependência Externa
+<Nome do Cenário>
+DADO que <Estado inicial do sistema>
+QUANDO <Ação a ser realizada no sistema >
+ENTÃO <O que o sistema deve fazer após a ação do Quando>	<Referência à regra de negócio e/ou apresentação>
+<Incluir a referência à regra de negócio e/ou regra de apresentação necessária ao cenário.
+Ex:RN026
+RA002>	<Referência à mensagem>
+<Incluir a referência à mensagem necessária ao cenário.
+Ex: MN023>	<Dependência externa>
+<informar a dependência externa necessária ao cenário. 
+Ex: SISET 
+>
+
+
+
+
+3.	Dados de Entrada e Saída
+<Listas dos grupos de dados de entrada e saída utilizados pela funcionalidade.>
+
+3.1.	Dados de Entrada
+
+E001 – <Nome do conjunto de dados>
+Apresentação	Descrição	Tipo / Tamanho	Valores Possíveis	Regras ou Restrições
+<Nome do campo conforme apresentado>
+<Nome do campo
+Ex: 
+Data início>	<Descrição do campo>
+< Descrição do campo. 
+Ex: Permite informar a data de início do financiamento do imóvel>
+	<Tipo/Tamanho do campo>
+<Formato e tamanho do campo 
+Ex: Data/10>	<Valores possíveis do campo>
+<Valores possíveis para o campo>
+	<Regras ou restrições>
+<Descrever as regras de apresentação e/ou interface e restrições (quando) aplicáveis ao campo. 
+Ex: Permitir a informação apenas de dias úteis.>
+< Quando for necessária regra de negócio, apenas a referência à regra, deverá ser informada. A regra de negócio deve ser criada em documento próprio >
+
+
+
+3.2.	Dados de Saída
+
+S001 – <Nome do conjunto de dados>
+Apresentação	Descrição	Tipo / Tamanho	Valores Possíveis	Regras ou Restrições
+				
+
+
+4.	Referências
+
+REF1. <Nome do documento>
+<Descrição da referência>
+
+<Referência a documentos externos
+
+Onde: “REF” é texto fixo e “1” é um sequencial que deve ser incrementado à cada referência informada.
+
+Exemplo:
+REF1. SIRUR_DI_Solicitar_Cadastro_Tecnico.
+O documento de descrição de interface descreve o detalhamento dos campos e regras de apresentação e interfaces relacionadas à funcionalidade Solicitar Cadastro Técnico. >
+
