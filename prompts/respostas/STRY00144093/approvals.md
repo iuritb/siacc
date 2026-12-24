@@ -771,3 +771,4 @@ CA01 e CA02 permanecem pendentes de confirmação técnica integral. A aprovaç�
 negocial informada pelo responsável não resolve essas pendências; elas ficam registradas
 como impedimentos técnicos materiais de encerramento, até validação em sessão autenticada
 e confirmação de que o card e a tabela estão ativos no build entregue.
+
