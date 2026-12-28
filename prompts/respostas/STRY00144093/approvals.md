@@ -771,3 +771,47 @@ CA01 e CA02 permanecem pendentes de confirmação técnica integral. A aprovaç�
 negocial informada pelo responsável não resolve essas pendências; elas ficam registradas
 como impedimentos técnicos materiais de encerramento, até validação em sessão autenticada
 e confirmação de que o card e a tabela estão ativos no build entregue.
+
+## Retificação formal — Atividade 41.1 / 28/12/2026
+
+**HU:** STRY00144093
+
+**Aprovação da retificação:** autorizada expressamente pelo responsável pelo
+desenvolvimento da HU. A retificação consolida decisões negociais posteriores à
+Atividade 41 e não autoriza alteração de código-fonte.
+
+### Escopo retificado
+
+| Controle | Estado após a Atividade 41.1 | Evidência ou ressalva |
+|---|---|---|
+| DFN-01 — Card Retorno Consolidado | **ALTERAÇÃO NEGOCIAL APROVADA — SUPERSEDE O REQUISITO HISTÓRICO** | A equipe de negócio solicitou a não apresentação dos detalhes consolidados. O bloco comentado é a interface aprovada; não deve ser restaurado. Não constitui divergência material do frontend vigente. |
+| DFN-02 — Coluna Sequencial | **ALTERAÇÃO NEGOCIAL APROVADA — SUPERSEDE O REQUISITO HISTÓRICO** | A equipe de negócio aprovou a substituição por Situação. O campo efetivamente apresentado é `situacao`. O identificador técnico `matColumnDef="sequencial"` pode permanecer como nomenclatura interna, sem constituir divergência funcional isolada. |
+| DFN-03 — Integração autenticada | **VALIDAÇÃO REAL CONFIRMADA PELO RESPONSÁVEL; SEM EVIDÊNCIA ANEXA AUDITÁVEL** | Foi confirmada consulta real em DES, HTTP 200, Bearer Authorization, JSON com registros, downloads CNAB-750/CNAB-150 e funcionamento da interface em sessão autenticada autorizada. O agente não executou nem verificou diretamente essas requisições e não foram anexadas capturas ou artefatos. |
+| A4 — Implementação | **CONCLUÍDA DOCUMENTALMENTE E ENCERRADA AUTORIZADAMENTE** | O encerramento foi aprovado pelo responsável. A aprovação técnica final permanece distinguida de requisitos históricos supersedidos e de evidências independentes não disponíveis. |
+| A5 — Aceite funcional | **APROVADO NEGOCIALMENTE** | A equipe de negócio aprovou a entrega vigente. Evidência técnica direta e anexada não altera o registro da decisão negocial confirmada pelo responsável. |
+| A6 — Integração real | **VALIDAÇÃO CONFIRMADA PELO RESPONSÁVEL; COMPROVAÇÃO DIRETA PENDENTE DE ARTEFATOS** | Registros históricos do repositório continuam preservados. Integração real em DES é registrada pela declaração formal do responsável, não como execução diretamente verificada pelo agente. |
+| Encerramento do desenvolvimento | **ENCERRADO AUTORIZADAMENTE — RESSALVAS DOCUMENTAIS PRESERVADAS** | Não foi alterado código-fonte. Qualidade Sonar, artefatos técnicos e investigação complementar do backend continuam sujeitos à documentação ou evidência aplicável. |
+
+### Decisões negociais consolidadas
+
+1. O Card Retorno Consolidado não integra a interface aprovada e não será restaurado.
+2. A coluna Sequencial não integra a composição vigente da tabela; a coluna Situação
+   é o comportamento aprovado.
+3. Os requisitos históricos de detalhamento do card, seleção voltada ao card e
+   rolagem automática ficam supersedidos pela decisão negocial posterior.
+4. O download dos formatos CNAB-750 e CNAB-150 permanece objetivo central.
+5. O responsável confirma integração real validada em DES por sessão autenticada,
+   com HTTP 200 e apresentação das informações.
+
+### Histórico preservado
+
+DFN-01, DFN-02 e DFN-03 da Atividade 41 permanecem registrados historicamente.
+Na retificação 41.1, DFN-01 e DFN-02 deixam de ser classificados como divergências
+funcionais vigentes e passam a ser alterações negociais aprovadas. DFN-03 passa a
+registrar validação informada pelo responsável e ausência de evidências anexadas.
+
+### Restrições preservadas
+
+Não foram alterados código-fonte, templates, estilos, testes, configurações,
+environment, contratos, endpoints, branches, agents ou skills. Não houve commit,
+push, merge ou publicação.
