@@ -1,0 +1,406 @@
+/* [Size] */
+// Width in grid units of 42 mm (x.5 adds half-size feet)
+grid_x = 1; // [0.5:0.5:6]
+// Depth in grid units of 42 mm (x.5 adds half-size feet)
+grid_y = 1; // [0.5:0.5:6]
+// Height in units of 7 mm, without the stacking lip
+height_units = 6; // [2:0.5:20]
+stacking_lip = "Standard"; // [Standard, None]
+
+/* [Inside] */
+inside = "Compartments"; // [Compartments, Hole grid]
+compartments_x = 1; // [1:1:12]
+compartments_y = 1; // [1:1:8]
+// Divider height as a share of the inside height (%)
+divider_height = 100; // [20:5:100]
+// Rounded front edge to slide small parts out
+scoop = false;
+scoop_radius = 12; // [4:1:30]
+
+/* [Label tabs] */
+label_tab = "None"; // [None, Full width, Left, Center, Right]
+tab_depth = 12; // [6:0.5:16]
+// One label per compartment, separated by commas, back row first
+label_text = "Screws";
+label_style = "Raised"; // [Raised, Engraved, Two colors]
+label_font = "Rubik Black"; // [Rubik Black, Russo One, Lilita One, Roboto Mono Bold]
+// Largest letter size, smaller when the text is long
+label_size = 7; // [3:0.5:12]
+
+/* [Hole grid] */
+hole_shape = "Hexagon"; // [Round, Hexagon]
+// Diameter, or width across flats for hexagons (mm)
+hole_size = 6.7; // [3:0.1:40]
+hole_depth = 12; // [2:0.5:130]
+// Wall between holes (mm)
+hole_spacing = 2.4; // [1.2:0.1:10]
+hole_pattern = "Staggered"; // [Grid, Staggered]
+
+/* [Base] */
+// Light: hollow feet that use less filament, without base holes
+base_style = "Standard"; // [Standard, Light]
+// Extra clearance per side on each foot (mm)
+foot_clearance = 0.30; // [0:0.05:0.5]
+base_holes = "None"; // [None, Magnets, Magnets and screws, Screws]
+base_hole_position = "Every foot"; // [Every foot, Outer corners only]
+magnet_diameter = 6.5; // [5:0.05:8]
+// Glue: plain hole. Press fit: eight small ribs that squeeze the magnet
+magnet_fit = "Glue"; // [Glue, Press fit]
+magnet_depth = 2.4; // [1:0.1:4]
+
+/* [Walls] */
+wall_thickness = 1.2; // [0.8:0.05:2.4]
+divider_thickness = 1.2; // [0.8:0.05:3]
+
+/* [Colors] */
+bin_color = "#4B5563"; // color
+label_color = "#F2F2F2"; // color
+
+/* [Hidden] */
+$fn = 48;
+eps = 0.01;
+pitch = 42;
+unit_h = 7;
+R = 3.75;
+foot_fit = max(0, min(0.5, foot_clearance));
+foot_side = 2.15 + foot_fit;
+foot_tip = foot_side + 0.8;
+foot_center = (pitch - 0.5) / 2;
+hole_offset = 13;
+z_base = 4.75 + foot_fit;
+z_floor = 7;
+lip_h = 4.4;
+lip_flat = 0.6;
+lip_in = 2.6;
+text_h = 0.6;
+
+fnt = label_font == "Rubik Black" ? "Rubik:style=Black" : label_font == "Roboto Mono Bold" ? "Roboto Mono:style=Bold" : label_font;
+char_w = [0.922,0.922,0.922,1.278,1.091,1.319,1.201,0.922,0.922,0.922,0.922,0.925,0.922,0.922,0.922,0.922,1.102,0.922,1.08,1.088,1.128,1.059,1.062,0.96,1.093,1.048,0.922,0.922,0.922,0.922,0.922,1.003,1.33,1.158,1.126,1.125,1.135,1.024,0.992,1.155,1.184,0.922,1.077,1.097,0.961,1.391,1.135,1.138,1.089,1.138,1.108,1.07,1.035,1.15,1.114,1.502,1.134,1.09,1.064,0.922,0.922,0.922,1.055,1.113,0.922,0.955,1.015,0.955,1.015,0.957,0.922,1.022,1.051,0.922,0.922,0.987,0.922,1.438,1.035,0.986,1.015,1.015,0.922,0.922,0.922,1.035,0.967,1.349,0.967,0.977,0.922,0.922,0.965,0.922,0.922];
+g_rubik = [32, 126, 160, 383, 402, 402, 461, 476, 478, 483, 486, 493, 496, 496, 500, 501, 504, 511, 536, 539, 542, 543, 550, 563, 567, 567, 700, 700, 710, 711, 728, 733, 768, 772, 774, 776, 778, 780, 806, 808, 821, 821, 901, 901, 903, 903, 1024, 1119, 1122, 1123, 1130, 1131, 1138, 1141, 1168, 1181, 1184, 1189, 1194, 1195, 1198, 1201, 1206, 1211, 1216, 1218, 1227, 1228, 1231, 1247, 1250, 1273, 1306, 1309, 1316, 1317, 1456, 1468, 1470, 1470, 1473, 1474, 1488, 1514, 1522, 1524, 7682, 7683, 7688, 7691, 7696, 7697, 7700, 7703, 7708, 7715, 7718, 7721, 7726, 7729, 7742, 7745, 7748, 7749, 7756, 7769, 7776, 7777, 7780, 7783, 7786, 7787, 7800, 7805, 7808, 7815, 7818, 7825, 7831, 7833, 7835, 7835, 7844, 7847, 7850, 7851, 7854, 7857, 7860, 7861, 7868, 7873, 7876, 7877, 7888, 7891, 7894, 7895, 7922, 7923, 7928, 7929, 8211, 8212, 8216, 8218, 8220, 8222, 8224, 8226, 8230, 8230, 8240, 8240, 8249, 8250, 8260, 8260, 8304, 8304, 8308, 8313, 8317, 8318, 8320, 8329, 8333, 8334, 8362, 8362, 8364, 8364, 8366, 8366, 8372, 8372, 8376, 8376, 8381, 8381, 8470, 8470, 8482, 8482, 8490, 8491, 8494, 8494, 8531, 8532, 8539, 8542, 8706, 8706, 8710, 8710, 8719, 8719, 8721, 8722, 8725, 8725, 8730, 8730, 8734, 8734, 8747, 8747, 8776, 8776, 8800, 8800, 8804, 8805, 9674, 9674, 64257, 64258, 64298, 64310, 64312, 64316, 64318, 64318, 64320, 64321, 64323, 64324, 64326, 64331];
+g_russo = [32, 126, 160, 263, 268, 275, 278, 283, 286, 287, 290, 291, 295, 299, 302, 305, 307, 318, 320, 328, 332, 333, 336, 347, 350, 357, 362, 363, 366, 371, 376, 382, 402, 402, 536, 537, 710, 711, 728, 733, 903, 903, 956, 956, 1025, 1036, 1038, 1103, 1105, 1116, 1118, 1119, 1168, 1169, 8211, 8212, 8216, 8218, 8220, 8222, 8224, 8226, 8230, 8230, 8240, 8240, 8249, 8250, 8304, 8304, 8308, 8308, 8364, 8364, 8470, 8470, 8482, 8482, 8490, 8491];
+g_lilita = [32, 126, 161, 174, 176, 255, 305, 305, 321, 322, 338, 339, 352, 353, 376, 376, 381, 382, 402, 402, 710, 711, 730, 730, 732, 732, 903, 903, 8211, 8212, 8216, 8218, 8220, 8222, 8224, 8226, 8230, 8230, 8240, 8240, 8249, 8250, 8260, 8260, 8364, 8364, 8482, 8482, 8490, 8491, 8722, 8722, 64257, 64258];
+g_roboto = [32, 126, 160, 383, 402, 402, 416, 417, 431, 432, 471, 472, 475, 476, 496, 496, 500, 501, 504, 513, 516, 517, 520, 521, 524, 525, 528, 529, 532, 533, 536, 539, 567, 567, 601, 601, 700, 700, 710, 711, 713, 713, 728, 733, 755, 755, 768, 769, 771, 771, 777, 777, 783, 783, 803, 803, 900, 906, 908, 908, 910, 929, 931, 974, 977, 978, 982, 982, 1024, 1158, 1160, 1299, 7680, 7681, 7684, 7685, 7688, 7689, 7692, 7693, 7700, 7703, 7716, 7717, 7726, 7731, 7734, 7735, 7742, 7743, 7746, 7747, 7750, 7751, 7756, 7757, 7760, 7765, 7770, 7771, 7778, 7779, 7788, 7789, 7800, 7801, 7804, 7813, 7816, 7817, 7826, 7827, 7840, 7929, 8013, 8013, 8192, 8203, 8211, 8213, 8215, 8222, 8224, 8226, 8229, 8230, 8240, 8240, 8242, 8243, 8249, 8250, 8252, 8252, 8260, 8260, 8308, 8308, 8319, 8319, 8355, 8356, 8359, 8359, 8363, 8364, 8453, 8453, 8467, 8467, 8470, 8470, 8482, 8482, 8486, 8486, 8490, 8491, 8494, 8494, 8539, 8542, 8706, 8706, 8710, 8710, 8719, 8719, 8721, 8722, 8725, 8725, 8730, 8730, 8734, 8734, 8747, 8747, 8776, 8776, 8800, 8800, 8804, 8805, 9674, 9674, 63171, 63171, 65279, 65279, 65532, 65533];
+glyphs = label_font == "Russo One" ? g_russo : label_font == "Lilita One" ? g_lilita : label_font == "Roboto Mono Bold" ? g_roboto : g_rubik;
+function has(c) = let(o = ord(c)) len([for (k = [0 : 2 : len(glyphs) - 1]) if (o >= glyphs[k] && o <= glyphs[k + 1]) 1]) > 0;
+function cw(c) = let(o = ord(c)) (o >= 32 && o <= 126) ? char_w[o - 32] : (o <= 591 || (o >= 7680 && o <= 7935)) ? 1.4 : (o == 8240 || o == 8470) ? 1.7 : 1.6;
+function tw(s, i = 0) = i >= len(s) ? 0 : cw(s[i]) + tw(s, i + 1);
+char_t = [0,0.99,1.05,0.99,1.15,1.01,1.01,1.05,1.14,1.14,1.02,0.84,0.32,0.59,0.32,1.1,1.01,0.99,1.01,1.01,0.99,0.99,1,0.99,1.01,1.01,0.8,0.8,0.96,0.73,0.96,1.01,0.99,0.99,0.99,1.01,0.99,0.99,0.99,1.01,0.99,0.99,0.99,0.99,0.99,0.99,0.99,1.01,0.99,1.01,0.99,1.01,0.99,0.99,0.99,0.99,0.99,0.99,0.99,1.15,1.1,1.15,1.07,0.14,1.07,0.75,1.05,0.75,1.05,0.75,1.08,0.75,1.05,1.05,1.05,1.05,1.05,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.99,0.74,0.74,0.74,0.74,0.74,0.74,1.18,1.29,1.18,0.64];
+char_b = [0,0.01,0,0.01,0.15,0.02,0.02,0,0.32,0.32,0,0,0.28,0,0.02,0.15,0.02,0,0,0.02,0,0.02,0.02,0.01,0.02,0.02,0.02,0.28,0,0,0,0.02,0.2,0.01,0,0.02,0,0,0.02,0.02,0,0,0.02,0.01,0,0.01,0.01,0.02,0.01,0.25,0.01,0.02,0.01,0.02,0,0.01,0.01,0.01,0,0.3,0.15,0.3,0,0.27,0,0.02,0.02,0.02,0.02,0.02,0,0.31,0.01,0.01,0.3,0.01,0.02,0.01,0.01,0.02,0.29,0.29,0.01,0.02,0.02,0.02,0.01,0.01,0.01,0.3,0,0.3,0.31,0.3,0];
+ext_o = [161,162,163,164,165,166,167,168,169,170,171,172,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,402,416,417,431,432,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,478,479,480,481,482,483,486,487,488,489,490,491,492,493,496,500,501,504,505,506,507,508,509,510,511,512,513,516,517,520,521,524,525,528,529,532,533,536,537,538,539,542,543,550,551,552,553,554,555,556,557,558,559,560,561,562,563,567,7680,7681,7682,7683,7684,7685,7688,7689,7690,7691,7692,7693,7696,7697,7700,7701,7702,7703,7708,7709,7710,7711,7712,7713,7714,7715,7716,7717,7718,7719,7720,7721,7726,7727,7728,7729,7730,7731,7734,7735,7742,7743,7744,7745,7746,7747,7748,7749,7750,7751,7756,7757,7758,7759,7760,7761,7762,7763,7764,7765,7766,7767,7768,7769,7770,7771,7776,7777,7778,7779,7780,7781,7782,7783,7786,7787,7788,7789,7800,7801,7802,7803,7804,7805,7806,7807,7808,7809,7810,7811,7812,7813,7814,7815,7816,7817,7818,7819,7820,7821,7822,7823,7824,7825,7826,7827,7831,7832,7833,7835,7840,7841,7842,7843,7844,7845,7846,7847,7848,7849,7850,7851,7852,7853,7854,7855,7856,7857,7858,7859,7860,7861,7862,7863,7864,7865,7866,7867,7868,7869,7870,7871,7872,7873,7874,7875,7876,7877,7878,7879,7880,7881,7882,7883,7884,7885,7886,7887,7888,7889,7890,7891,7892,7893,7894,7895,7896,7897,7898,7899,7900,7901,7902,7903,7904,7905,7906,7907,7908,7909,7910,7911,7912,7913,7914,7915,7916,7917,7918,7919,7920,7921,7922,7923,7924,7925,7926,7927,7928,7929,8211,8212,8213,8215,8216,8217,8218,8219,8220,8221,8222,8224,8225,8226,8229,8230,8240,8242,8243,8249,8250,8252,8260,8304,8308,8309,8310,8311,8312,8313,8317,8318,8319,8320,8321,8322,8323,8324,8325,8326,8327,8328,8329,8333,8334,8355,8356,8359,8362,8363,8364,8366,8372,8376,8381,8453,8467,8470,8482,8486,8490,8491,8494,8531,8532,8539,8540,8541,8542];
+ext_t = [0.76,1.02,1.02,0.99,1,1.17,1.02,1.13,1.03,1.02,0.86,0.64,1.03,1.1,1.02,0.96,1.01,1.01,1.13,0.75,1,0.7,0.05,1,1.02,0.86,1,1,1.01,0.75,1.29,1.29,1.29,1.3,1.29,1.32,1,1.02,1.29,1.29,1.29,1.29,1.29,1.29,1.29,1.29,1,1.3,1.29,1.29,1.29,1.31,1.29,0.88,1.11,1.29,1.29,1.29,1.29,1.29,1.01,1.07,1.08,1.08,1.08,1.08,1.08,1.1,0.76,0.76,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,1.08,0.86,0.84,1.08,1.08,1.08,1.08,1.08,1.06,1.08,1.26,1.05,1.29,1.08,1,0.77,1.29,1.08,1.29,1.08,1.31,1.09,1.29,1.08,1.29,1.07,1,1.06,1.26,1.05,1.29,1.08,1.31,1.09,1,0.77,1.29,1.08,1.29,1.08,1.29,1.08,1.31,1.09,1.02,1.18,1.29,1.34,1,1.06,1.3,1.08,1.26,1.05,1.29,1.08,1,1.06,1.31,0.75,1,1.06,1.29,1.08,1,1.06,0.77,1.29,1.3,1,1.06,1,1.06,1,1.06,1,1.06,1.29,1.08,1,0.77,1.29,1.08,1.12,1,0.76,1.26,1.05,1.29,1.08,1.3,1.08,1.02,0.76,1.29,1.08,1,0.77,1.29,1.08,1.29,1.08,1.29,1.08,1.02,0.76,1.29,1.08,1,1,1.29,1.18,1,1,1.3,1.08,1.26,1.05,1.29,1.08,1.32,1.1,1.29,1.08,1,0.75,1.29,1.08,1.29,1.08,1.29,1.29,1.08,1.31,1.09,1.29,1.08,1.09,1.09,1.03,0.81,1.04,0.81,1.33,1.08,1.33,1.08,1.33,1.08,1.33,1.08,1.61,1.08,1.63,1.35,1.63,1.08,1.63,1.35,1.61,1.08,1.65,1.4,1.3,1.05,1.08,1.08,1.08,1.08,1,0.75,1.3,1.05,1.08,1.34,1.09,1.33,1.09,1.65,1.24,1.29,1.08,1.29,1.08,1.27,1.04,1.27,1.04,1.27,1.3,1.28,1.04,1.27,1.04,1.27,1.03,1.02,0.76,1,1,1.08,1.08,1.34,1.09,0.99,0.75,1.61,1.08,1.61,1.08,1.34,1.09,1.65,1.4,1.3,1.05,0.75,1,0.76,1.09,1.09,1,1.06,1.34,1.09,1.09,1.09,1,1.06,0.99,1,1.61,1.33,1.61,1.33,1.08,1.08,1.09,1.09,1.05,1.05,1.09,1.09,1,1.06,1.08,1.08,0.99,1,1.63,1.35,1.33,1.38,1,1.06,1,1.06,1.25,1.08,1.09,1.09,1,0.76,1.34,1.09,1,0.76,1.64,1.41,1.64,1.08,1.61,1.33,1.61,1.33,1.33,1.09,1.09,1.09,1.34,1.09,1,0.76,1.34,1.09,1.02,0.76,1.64,1.09,1.64,1.09,1.09,1.09,1,0.93,1.64,1.39,1.61,1.08,1.28,1.08,1,0.75,1.29,1.08,1.29,1.08,1.29,1.08,1.34,1.09,1,0.75,1.09,1.09,1.08,1.08,1.34,1.09,1.33,1.08,1,0.75,1.08,1.1,1.1,1.09,1,0.76,1.37,1.15,1.63,1.17,1.63,1.15,1.39,1.18,1.64,1.22,1.28,1.06,1.63,1.14,1.63,1.2,1.44,1.22,1.64,1.21,1.27,1.06,1,0.76,1.36,1.15,1.33,1.08,1.63,1.17,1.63,1.15,1.39,1.18,1.64,1.22,1.27,1.06,1.37,1.13,1,1.04,1.02,0.76,1.38,1.15,1.63,1.17,1.63,1.15,1.41,1.18,1.64,1.22,1.29,1.06,1.26,1.03,1.26,1.03,1.37,1.15,1.3,1.08,1.03,0.81,1,0.75,1.36,1.13,1.25,1.02,1.25,1.02,1.37,1.13,1.3,1.07,1.04,0.81,1.29,1.08,1,0.75,1.37,1.13,1.33,1.08,0.59,0.59,0.58,0.01,1.09,1.07,0.33,1.07,1.09,1.07,0.33,1.03,1.03,0.7,0.25,0.3,1.02,1.06,1.06,0.86,0.86,1,0.99,1,1.02,0.99,0.99,0.99,0.99,0.99,1.08,1.08,1.01,0.27,0.26,0.27,0.26,0.26,0.26,0.26,0.26,0.27,0.27,0.36,0.36,1,1.02,1,0.81,1.06,1.02,0.99,1,0.99,0.99,1.02,0.98,1.01,1,1.02,1,1.32,0.86,0.99,0.99,1,1.01,1.01,1];
+ext_b = [0.29,0.18,0.03,0.03,0.03,0.32,0.32,0.01,0.03,0.01,0.01,0.01,0.03,0.01,0.01,0.01,0.01,0.01,0.01,0.3,0.25,0.01,0.33,0.01,0.01,0.01,0.03,0.03,0.03,0.31,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.32,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.03,0.03,0.03,0.03,0.03,0.03,0.01,0.13,0.03,0.03,0.03,0.03,0.03,0.03,0.22,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.32,0.03,0.03,0.03,0.03,0.02,0.02,0.02,0.02,0.03,0.02,0.03,0.03,0.03,0.03,0.03,0.01,0.11,0.03,0.03,0.03,0.03,0.31,0.3,0.31,0.01,0.03,0.01,0.03,0.32,0.32,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.32,0.32,0.01,0.03,0.03,0.32,0.03,0.32,0.03,0.32,0.4,0.32,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.32,0.3,0.01,0.02,0.03,0.31,0.03,0.31,0.39,0.39,0.01,0.01,0.03,0.39,0.39,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.01,0.39,0.39,0.01,0.01,0.01,0.33,0.33,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.01,0.01,0.39,0.39,0.01,0.01,0.03,0.03,0.03,0.03,0.33,0.33,0.03,0.03,0.39,0.4,0.01,0.03,0.01,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.32,0.32,0.01,0.01,0.01,0.31,0.03,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.33,0.03,0.03,0.03,0.03,0.01,0.03,0.01,0.01,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.03,0.32,0.01,0.01,0.32,0.32,0.32,0.32,0.31,0.03,0.32,0.01,0.01,0.01,0.03,0.01,0.03,0.08,0.11,0.01,0.03,0.01,0.03,0.01,0.01,0.03,0.03,0.01,0.01,0.03,0.03,0.4,0.4,0.36,0.36,0.01,0.01,0.01,0.03,0.32,0.32,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.01,0.28,0.31,0.26,0.26,0.01,0.03,0.29,0.31,0.32,0.32,0.01,0.03,0.29,0.31,0.32,0.32,0.01,0.03,0.01,0.03,0.32,0.32,0.01,0.01,0.03,0.32,0.01,0.01,0.29,0.29,0.01,0.01,0.32,0.32,0.01,0.01,0.01,0.01,0.29,0.29,0.29,0.29,0.01,0.01,0.01,0.01,0.29,0.29,0.01,0.01,0.29,0.29,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.01,0.3,0.01,0.28,0.01,0.01,0.29,0.29,0.03,0.03,0.31,0.31,0.03,0.03,0.03,0.03,0.01,0.01,0.29,0.31,0.03,0.03,0.03,0.03,0.01,0.01,0.29,0.29,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.29,0.29,0.01,0.01,0.01,0.01,0.01,0.28,0.01,0.01,0.29,0.29,0.01,0.01,0.28,0.01,0.26,0.25,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.26,0.25,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.26,0.25,0.26,0.26,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.01,0.03,0.26,0.26,0.01,0.01,0.26,0.26,0.27,0.27,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.27,0.27,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.26,0.27,0.27,0.26,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.27,0.26,0.01,0.31,0.24,0.34,0.01,0.31,0.01,0.31,0.01,0.01,0.01,0.34,0.01,0.01,0.24,0.01,0.01,0.01,0.24,0.25,0.3,0.01,0.03,0.03,0.03,0.01,0.01,0.01,0.01,0.03,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.26,0.25,0.25,0.26,0.25,0.26,0.26,0.25,0.26,0.25,0.33,0.33,0.01,0.01,0.03,0.01,0.23,0.03,0.01,0.03,0.01,0.01,0.03,0.03,0.01,0.01,0.01,0.02,0.03,0.03,0.04,0.03,0.03,0.03,0.03,0.03];
+function ext_k(o) = search(o, ext_o);
+function ct(c) = let(o = ord(c), k = ext_k(o)) (o >= 32 && o <= 126) ? char_t[o - 32] : len(k) > 0 ? ext_t[k[0]] : (o >= 768 && o <= 879) ? 2 : ((o >= 384 && o <= 591) || (o >= 7680 && o <= 7935)) ? 1.66 : o == 65533 ? 1.5 : 1.33;
+function cb(c) = let(o = ord(c), k = ext_k(o)) (o >= 32 && o <= 126) ? char_b[o - 32] : len(k) > 0 ? ext_b[k[0]] : (o >= 768 && o <= 879) ? 0.5 : (o >= 1425 && o <= 1479) ? 0.45 : 0.4;
+function is_cm(c) = ord(c) >= 768 && ord(c) <= 879;
+function run_k(s, i) = i >= 0 && is_cm(s[i]) ? 1 + run_k(s, i - 1) : 0;
+function ct_at(s, i) = !is_cm(s[i]) ? ct(s[i]) : let(k = run_k(s, i)) (i - k >= 0 ? ct(s[i - k]) : 1.33) + 0.4 * k;
+function s_top(s) = max([0, for (i = [0 : 1 : len(s) - 1]) ct_at(s, i)]);
+function s_bot(s) = max([0, for (c = s) cb(c)]);
+
+function split(s, sep = ",") = len(s) == 0 ? [] : let(p = [for (i = [0 : len(s) - 1]) if (s[i] == sep) i], b = concat([-1], p, [len(s)]))
+    [for (k = [0 : len(b) - 2]) trim(sub(s, b[k] + 1, b[k + 1]))];
+function sub(s, a, e) = a >= e ? "" : str(s[a], sub(s, a + 1, e));
+function trim(s) = len(s) == 0 ? s : s[0] == " " ? trim(sub(s, 1, len(s))) : s[len(s) - 1] == " " ? trim(sub(s, 0, len(s) - 1)) : s;
+
+gx = max(0.5, min(6, round(grid_x * 2) / 2));
+gy = max(0.5, min(6, round(grid_y * 2) / 2));
+hu = max(2, min(20, round(height_units * 2) / 2));
+W = gx * pitch - 0.5;
+D = gy * pitch - 0.5;
+H = hu * unit_h;
+lip = stacking_lip == "Standard";
+w = max(0.8, min(2.4, wall_thickness));
+dt = max(0.8, min(3, divider_thickness));
+z_top = lip ? H + lip_h - lip_flat : H;
+z_in = lip ? H - 0.85 - foot_fit : H;
+light = base_style == "Light" && inside == "Compartments";
+b_light = 1;
+z_low = light ? b_light : z_floor;
+if (base_style == "Light" && inside == "Hole grid") echo("A hole grid always gets the standard base.");
+if (light && base_holes != "None") echo("Base holes need the standard base: no holes in the light base.");
+holes_on = !light && base_holes != "None";
+
+function feet(g) = concat(floor(g) > 0 ? [for (i = [0 : floor(g) - 1]) [i * pitch, pitch]] : [], g > floor(g) ? [[floor(g) * pitch, pitch / 2]] : []);
+FX = feet(gx);
+FY = feet(gy);
+
+cx_max = max(1, floor((W - 2 * w + dt) / (8 + dt)));
+cy_max = max(1, floor((D - 2 * w + dt) / (8 + dt)));
+cx = inside == "Compartments" ? max(1, min(round(compartments_x), 12, cx_max)) : 1;
+cy = inside == "Compartments" ? max(1, min(round(compartments_y), 8, cy_max)) : 1;
+if (inside == "Compartments" && (cx < compartments_x || cy < compartments_y))
+    echo(str("Compartments limited to ", cx, " x ", cy, " so each one stays at least 8 mm wide."));
+cw_ = (W - 2 * w - (cx - 1) * dt) / cx;
+cd_ = (D - 2 * w - (cy - 1) * dt) / cy;
+z_div = z_floor + (z_in - z_floor) * max(20, min(100, divider_height)) / 100;
+
+labels = split(label_text);
+raised = label_style != "Engraved";
+use_tab = inside == "Compartments" && label_tab != "None";
+room_back = z_in - z_floor - 2.2 - (raised ? text_h : 0);
+room_div = min(z_div, z_in) - z_floor - 2.2 - (raised ? text_h : 0);
+td_want = max(6, min(16, tab_depth));
+td0 = min(td_want, room_back, cd_ * 0.6);
+tab_all_rows = cy == 1 || room_div >= 5;
+td = tab_all_rows && cy > 1 ? min(td0, room_div) : td0;
+tabs = use_tab && td >= 5;
+function tab_on(j) = tabs && (j == cy - 1 || tab_all_rows);
+if (use_tab && !tabs) echo("Label tabs left out: the bin is too low or the compartments too short. Choose more height units or fewer rows.");
+if (tabs && !tab_all_rows) echo("Label tabs only in the back row: the dividers are too low for tabs.");
+if (tabs && td < td_want) echo(str("Tab depth limited to ", round(td * 10) / 10, " mm to fit the compartment."));
+tab_w_part = min(pitch, cw_);
+tab_w = label_tab == "Full width" ? cw_ : tab_w_part;
+
+sr_want = max(4, min(30, scoop_radius));
+function sr_of(j) = min(sr_want, (j == 0 ? z_in : min(z_in, z_div)) - z_floor - 0.5, cd_ - (tab_on(j) ? td : 0) - 2);
+sr_rows = [for (j = [0 : cy - 1]) sr_of(j)];
+use_scoop = inside == "Compartments" && scoop && max(sr_rows) >= 3;
+if (use_scoop && min([for (r = sr_rows) if (r >= 3) r]) < sr_want) echo(str("Scoop radius limited to ", round(min([for (r = sr_rows) if (r >= 3) r]) * 10) / 10, " mm."));
+if (use_scoop && min(sr_rows) < 3) echo("Scoop left out in the rows where the compartments are too low or too short.");
+if (inside == "Compartments" && scoop && !use_scoop) echo("Scoop left out: the compartments are too low or too short.");
+
+hs = max(3, min(40, hole_size));
+sp = max(1.2, min(10, hole_spacing));
+hex = hole_shape == "Hexagon";
+hd_want = max(2, min(130, hole_depth));
+hd = min(hd_want, z_in - z_floor);
+ex = hs;
+ey = hex ? hs / cos(30) : hs;
+hp_x = ex + sp;
+hm = max(w + sp, lip ? lip_in + 0.1 : 0);
+Ax = W - 2 * hm + 1e-6;
+Ay = D - 2 * hm + 1e-6;
+nx0 = max(0, min(60, floor((Ax - ex) / hp_x) + 1));
+hp_s = hp_x * sqrt(3) / 2;
+same_s = (nx0 - 0.5) * hp_x + ex <= Ax;
+stag = hole_pattern == "Staggered" && floor((Ay - ey) / hp_s) + 1 >= 2 && (same_s || nx0 >= 2);
+if (inside == "Hole grid" && hole_pattern == "Staggered" && !stag && nx0 > 0 && Ay >= ey) echo("Only one row or column of holes fits, so the holes are placed in a straight grid.");
+hp_y = stag ? hp_s : ey + sp;
+ny0 = max(0, floor((Ay - ey) / hp_y) + 1);
+stag_same = stag && same_s;
+nx1 = !stag ? nx0 : stag_same ? nx0 : max(0, nx0 - 1);
+ny = min(ny0, 60);
+n_holes = ceil(ny / 2) * nx0 + floor(ny / 2) * nx1;
+x_span = stag_same ? (nx0 - 0.5) * hp_x : (nx0 - 1) * hp_x;
+hx0 = W / 2 - x_span / 2;
+hy0 = D / 2 - (ny - 1) * hp_y / 2;
+if (inside == "Hole grid" && (nx0 < 1 || ny0 < 1)) echo("No hole fits: choose a smaller hole or a larger bin.");
+if (inside == "Hole grid" && hd < hd_want) echo(str("Hole depth limited to ", round(hd * 10) / 10, " mm, the inside height of this bin."));
+
+md = max(5, min(8, 2 * (foot_center - hole_offset - foot_tip - 0.6), magnet_diameter));
+if (holes_on && base_holes != "Screws" && md < magnet_diameter)
+    echo(str("Magnet hole diameter limited to ", md, " mm to keep a 0.6 mm foot wall."));
+mh = max(1, min(4, magnet_depth));
+
+out_z = z_top;
+echo(str("Gridfinity bin ", gx, " x ", gy, " x ", hu, "u: ", W, " x ", D, " x ", out_z, " mm"));
+if (max(W, D) > 180) echo("Larger than the 180 mm bed of the A1 mini.");
+if (inside == "Hole grid") echo(str("Hole grid: ", n_holes, " holes"));
+
+module rr(x, y, r) {
+    rq = max(0.01, min(r, x / 2 - 0.01, y / 2 - 0.01));
+    translate([rq, rq]) offset(r = rq) square([x - 2 * rq, y - 2 * rq]);
+}
+
+module slab(x, y, i, z, h = eps) {
+    translate([i, i, z]) linear_extrude(h) rr(x - 2 * i, y - 2 * i, R - i);
+}
+
+module foot(x, y) {
+    hull() {
+        slab(x, y, foot_tip, 0);
+        slab(x, y, foot_side, 0.8);
+        slab(x, y, foot_side, 2.6 - eps);
+    }
+    hull() {
+        slab(x, y, foot_side, 2.6 - eps);
+        slab(x, y, 0, z_base, 0.3);
+    }
+}
+
+module feet_all() {
+    for (fx = FX, fy = FY) translate([fx[0], fy[0], 0]) foot(fx[1] - 0.5, fy[1] - 0.5);
+}
+
+module outer_body() {
+    feet_all();
+    translate([0, 0, z_base]) linear_extrude(z_top - z_base) rr(W, D, R);
+}
+
+module cavity() {
+    if (lip) {
+        z_s = H - (lip_in - w);
+        slab(W, D, w, z_floor, z_s - z_floor + eps);
+        hull() { slab(W, D, w, z_s); slab(W, D, lip_in + 0.1, H + 0.1); }
+        hull() { slab(W, D, lip_in + 0.1, H - 0.1); slab(W, D, 1.9, H + 0.7); slab(W, D, 1.9, H + 2.6); }
+        hull() { slab(W, D, 2, H + 2.4); slab(W, D, 0, H + lip_h); }
+    } else {
+        slab(W, D, w, z_floor, H - z_floor + 1);
+    }
+}
+
+module foot_hollow(x, y) {
+    z1 = 2.6 + w * (sqrt(2) - 1);
+    hull() { slab(x, y, foot_side + w, b_light); slab(x, y, foot_side + w, z1); }
+    hull() { slab(x, y, foot_side + w, z1); slab(x, y, w * sqrt(2), z_base); }
+    slab(x, y, w * sqrt(2), z_base, z_floor - z_base + eps);
+}
+
+module hollows() {
+    for (fx = FX, fy = FY) translate([fx[0], fy[0], 0]) foot_hollow(fx[1] - 0.5, fy[1] - 0.5);
+}
+
+module inner_space() {
+    cavity();
+    if (light) hollows();
+}
+
+function x_comp(i) = w + i * (cw_ + dt);
+function y_comp(j) = w + j * (cd_ + dt);
+
+module dividers() {
+    if (cx > 1) for (i = [1 : cx - 1]) translate([x_comp(i) - dt, w - eps, z_low - eps]) cube([dt, D - 2 * w + 2 * eps, z_div - z_low + eps]);
+    if (cy > 1) for (j = [1 : cy - 1]) translate([w - eps, y_comp(j) - dt, z_low - eps]) cube([W - 2 * w + 2 * eps, dt, z_div - z_low + eps]);
+}
+
+function tab_x0(i) = label_tab == "Left" || label_tab == "Full width" ? x_comp(i) : label_tab == "Right" ? x_comp(i) + cw_ - tab_w : x_comp(i) + (cw_ - tab_w) / 2;
+function tab_top(j) = (j == cy - 1 ? z_in : min(z_in, z_div)) - (raised ? text_h : 0);
+function label_of(i, j) = let(k = (cy - 1 - j) * cx + i) k < len(labels) ? labels[k] : "";
+
+module tab(i, j) {
+    yb = y_comp(j) + cd_;
+    zt = tab_top(j);
+    th = td + 1.2;
+    translate([tab_x0(i) - eps, 0, 0]) rotate([90, 0, 90])
+        linear_extrude(tab_w + 2 * eps)
+            polygon([[yb + eps, zt - th - eps], [yb + eps, zt], [yb - td, zt], [yb - td, zt - 1.2]]);
+}
+
+function fit_w(s) = (tab_w - 3) / max(tw(s), 0.1);
+used_labels = [for (i = [0 : cx - 1], j = [0 : cy - 1]) if (tab_on(j) && len(label_of(i, j)) > 0) label_of(i, j)];
+lip_reach = lip ? max(0, lip_in - w - (H - z_in) + (raised ? 0 : 0.3)) : 0;
+box_h = td - 0.8 - max(0.8, lip_reach + 0.25);
+function fit_h(s) = (box_h - 0.06) / (max(0.5, s_top(s)) + s_bot(s));
+function fits(s) = fit_w(s) >= 2.5 && fit_h(s) >= 2.5;
+kept = [for (s = used_labels) if (fits(s)) s];
+dropped = [for (s = used_labels) if (fit_w(s) < 2.5) s];
+dropped_h = [for (s = used_labels) if (fit_w(s) >= 2.5 && fit_h(s) < 2.5) s];
+l_top = max([0.5, for (s = kept) s_top(s)]);
+l_bot = max([0, for (s = kept) s_bot(s)]);
+ts_all = len(kept) == 0 ? 0 : min([max(3, min(12, label_size)), (box_h - 0.06) / (l_top + l_bot), for (s = kept) fit_w(s)]);
+labels_on = tabs && len(kept) > 0 && ts_all >= 2.5;
+if (tabs) for (s = dropped) echo(str("Label left out, too long for its tab: ", s));
+if (tabs) for (s = dropped_h) echo(str("Label left out, its accents or descenders do not fit the tab: ", s, ". Use deeper tabs."));
+miss_all = [for (s = used_labels) for (i = [0 : 1 : len(s) - 1]) if (!has(s[i])) s[i]];
+miss = [for (i = [0 : 1 : len(miss_all) - 1]) if (len([for (j = [0 : 1 : i - 1]) if (miss_all[j] == miss_all[i]) 1]) == 0) miss_all[i]];
+if (len(miss) > 0) echo(str(label_font, " has no ", sub_all(miss), ", so these letters are left out.", label_font == "Roboto Mono Bold" ? "" : " Roboto Mono Bold has the most letters."));
+function sub_all(l, i = 0) = i >= len(l) ? "" : str(l[i], i < len(l) - 1 ? " " : "", sub_all(l, i + 1));
+if (tabs && len(kept) > 0 && !labels_on) echo("Labels left out: together their accents and descenders do not fit the tab. Use deeper tabs.");
+if (labels_on && ts_all < 3.5) echo(str("Labels are ", round(ts_all * 10) / 10, " mm. Shorter labels or wider compartments give bigger letters."));
+function shown(i, j) = labels_on && tab_on(j) && len(label_of(i, j)) > 0 && fits(label_of(i, j));
+
+module label2d(i, j) {
+    s = label_of(i, j);
+    if (shown(i, j)) {
+        y0 = y_comp(j) + cd_ - td + 0.8;
+        yb = y0 + 0.03 + l_bot * ts_all + (box_h - 0.06 - (l_top + l_bot) * ts_all) / 2;
+        intersection() {
+            translate([tab_x0(i) + tab_w / 2, yb])
+                offset(delta = 0.02) text(s, size = ts_all, font = fnt, halign = "center", valign = "baseline");
+            translate([tab_x0(i) + 1, y0]) square([tab_w - 2, box_h]);
+        }
+    }
+}
+
+module labels_raised(gap = 0) {
+    if (tabs) for (i = [0 : cx - 1], j = [0 : cy - 1]) if (shown(i, j))
+        translate([0, 0, tab_top(j) - eps + gap]) linear_extrude(text_h + eps - gap) label2d(i, j);
+}
+
+module labels_engraved() {
+    if (tabs) for (i = [0 : cx - 1], j = [0 : cy - 1]) if (shown(i, j))
+        translate([0, 0, tab_top(j) - text_h]) linear_extrude(text_h + 0.3) label2d(i, j);
+}
+
+module scoops() {
+    for (i = [0 : cx - 1], j = [0 : cy - 1]) if (sr_of(j) >= 3) {
+        yf = y_comp(j);
+        sr = abs(z_low + sr_of(j) - z_floor) < 0.2 ? z_floor - 0.2 - z_low : sr_of(j);
+        translate([x_comp(i) - eps, 0, 0]) rotate([90, 0, 90]) linear_extrude(cw_ + 2 * eps)
+            difference() {
+                translate([yf - eps, z_low - eps]) square([sr + eps, sr + eps]);
+                translate([yf + sr, z_low + sr]) circle(r = sr, $fn = 64);
+            }
+    }
+}
+
+module hole2d() {
+    if (hex) rotate(30) circle(d = hs / cos(30), $fn = 6);
+    else circle(d = hs, $fn = max(24, min(64, round(hs * 4))));
+}
+
+module hole_grid() {
+    difference() {
+        slab(W, D, w - eps, z_floor - eps, z_in - z_floor + eps);
+        if (nx0 > 0 && ny > 0) for (r = [0 : ny - 1]) {
+            odd = r % 2 == 1;
+            n = odd ? nx1 : nx0;
+            x0 = !stag || !odd ? (stag_same ? hx0 : W / 2 - (nx0 - 1) * hp_x / 2) : (stag_same ? hx0 + hp_x / 2 : W / 2 - (nx1 - 1) * hp_x / 2);
+            if (n > 0) for (c = [0 : n - 1])
+                translate([x0 + c * hp_x, hy0 + r * hp_y, z_in - hd]) linear_extrude(hd + 1) hole2d();
+        }
+    }
+}
+
+lfx = floor(gx) - 1;
+lfy = floor(gy) - 1;
+if (holes_on && (lfx < 0 || lfy < 0)) echo("Base holes need full-size feet: a bin of 0.5 units in one direction gets no holes.");
+
+function hole_spots() = [
+    for (a = [0 : len(FX) - 1], b = [0 : len(FY) - 1]) if (FX[a][1] == pitch && FY[b][1] == pitch)
+        for (sx = [-1, 1], sy = [-1, 1])
+            let(p = [FX[a][0] + foot_center + sx * hole_offset, FY[b][0] + foot_center + sy * hole_offset])
+            if (base_hole_position == "Every foot" || ((sx < 0 ? a == 0 : a == lfx) && (sy < 0 ? b == 0 : b == lfy))) p
+];
+
+module magnet2d() {
+    difference() {
+        circle(d = md, $fn = 48);
+        if (magnet_fit == "Press fit") for (k = [0 : 7]) rotate(k * 45 + 22.5) translate([md / 2, 0]) circle(r = 0.3, $fn = 12);
+    }
+}
+
+module base_hole_cuts() {
+    if (holes_on) for (p = hole_spots()) translate([p[0], p[1], 0]) {
+        if (base_holes != "Screws") translate([0, 0, -1]) linear_extrude(mh + 1) magnet2d();
+        if (base_holes != "Magnets") translate([0, 0, -1]) cylinder(d = 3, h = 7, $fn = 24);
+    }
+}
+
+module bin() {
+    difference() {
+        union() {
+            difference() {
+                outer_body();
+                difference() {
+                    inner_space();
+                    if (inside == "Compartments") {
+                        dividers();
+                        if (tabs) for (i = [0 : cx - 1], j = [0 : cy - 1]) if (tab_on(j)) tab(i, j);
+                        if (use_scoop) scoops();
+                    }
+                }
+            }
+            if (inside == "Hole grid") hole_grid();
+            if (tabs && label_style == "Raised") labels_raised();
+        }
+        base_hole_cuts();
+        if (tabs && label_style == "Engraved") labels_engraved();
+    }
+}
+
+color(bin_color) bin();
+if (tabs && label_style == "Two colors") color(label_color) labels_raised();
+
+
