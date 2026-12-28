@@ -86,9 +86,47 @@ Não foi declarado aprovado Quality Gate SonarQube.
 
 ## Parecer
 
-**APROVAÇÃO NEGOCIAL INFORMADA.**
+## Retificação da Atividade 41.1 — 28/12/2026
 
-**ENCERRAMENTO TÉCNICO NÃO CONFIRMADO POR BLOQUEADORES MATERIAIS.**
+**Encerramento negocial:** aprovado pela equipe de negócio, conforme declaração
+do responsável.
 
-Os bloqueadores não foram corrigidos por esta atividade, conforme a restrição
-expressa de não alterar código-fonte.
+**Encerramento do desenvolvimento:** autorizado pelo responsável.
+
+**Encerramento técnico documental:** concluído com ressalvas explicitadas abaixo.
+
+### Decisões negociais incorporadas
+
+1. **DFN-01 — Card Retorno Consolidado:** reclassificado como alteração negocial
+   aprovada e requisito histórico supersedido. O card não será restaurado.
+2. **DFN-02 — Coluna Sequencial:** reclassificado como alteração negocial aprovada.
+   A tabela vigente apresenta a coluna Situação; `sequencial` pode permanecer como
+   identificador técnico interno sem caracterizar divergência funcional.
+3. **DFN-03 — Integração autenticada:** a integração real em DES é registrada como
+   validada pelo responsável. Não há anexos auditáveis nesta sessão; a execução não
+   é atribuída ao agente.
+
+### Estados após a retificação
+
+| Gate / controle | Estado final |
+|---|---|
+| A4 | Implementação concluída e encerramento autorizado pelo responsável. |
+| A5 | Aceite negocial aprovado; validação técnica direta limitada aos documentos disponíveis. |
+| A6 | Integração real confirmada pelo responsável; evidências independentes anexadas não disponíveis. |
+| INC-01 a INC-06 | Implementação registrada; nenhum incremento exige restauração do card ou Sequencial. |
+| UI-01 a UI-08 | UI-02 usa a coluna Situação vigente; UI-05 não exige rolagem até card removido. |
+| Card Retorno Consolidado | Removido da especificação vigente e não será restaurado. |
+| Quality Gate SonarQube | Não declarado aprovado nesta atividade. |
+
+### Ressalvas preservadas
+
+- Ausência de artefatos anexados para auditoria independente da execução em DES.
+- Cobertura individual do componente pai legado permanece uma pendência separada
+  de qualidade, conforme evidências históricas.
+- Questões contratuais remanescentes são encaminhadas ao backend por BR-01 a BR-13.
+- Nenhum teste, build, Sonar ou requisição foi executado nesta retificação.
+
+**Parecer final: desenvolvimento encerrado com autorização do responsável, com
+DFN-01 e DFN-02 consolidados como decisões negociais vigentes e a integração real
+registrada como validação do responsável, distinta de evidência diretamente verificada
+pelo agente.**
