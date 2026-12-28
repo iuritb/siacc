@@ -65,7 +65,58 @@ Classificação: **Confirmação pelo backend necessária**.
 
 ## Alterações editoriais
 
-Não houve necessidade de alterar o requisito funcional para legitimar o código.
-O conteúdo da baseline já contempla as decisões UI-06 a UI-08 e mantém o card, a
-tabela, o download e o perfil Matriz. Não foi criado documento revisado por falta de
-uma alteração documental necessária distinta da correção técnica pendente.
+## Retificação da Atividade 41.1
+
+### DFN-01 — Card Retorno Consolidado
+
+Classificação atual: **alteração negocial aprovada** e requisito histórico supersedido.
+
+Não houve divergência funcional vigente: a equipe de negócio decidiu expressamente
+não apresentar os detalhes consolidados na interface. O card não será restaurado,
+inclusive em seleção, paginação ou rolagem.
+
+Os seguintes elementos históricos ficam sem exigência na versão final:
+
+- renderização do Card Retorno Consolidado;
+- seleção destinada à apresentação do card;
+- atualização do card após seleção;
+- rolagem automática até o card.
+
+### DFN-02 — Coluna Sequencial
+
+Classificação atual: **alteração negocial aprovada** e requisito histórico supersedido.
+
+A composição vigente da tabela deve ser: Tipo de Remessa, Arquivo, Convênio,
+Situação e Hora da Situação. O campo apresentado na coluna efetiva é `situacao`.
+O `matColumnDef="sequencial"` pode ser mantido somente como nome técnico interno.
+
+Não é exigida a apresentação do campo `sequencial` na interface atual.
+
+### DFN-03 — Integração autenticada
+
+Classificação atual: **integração validada pelo responsável**.
+
+Foi confirmada pelo responsável a consulta real em DES, resposta HTTP 200,
+presença de Authorization Bearer, registros JSON, downloads CNAB-750/CNAB-150
+e apresentação na interface. Esta confirmação não substitui evidência anexada
+para auditoria independente e não é registrada como execução diretamente
+verificada pelo agente.
+
+### Rastreamento atualizado
+
+| Elemento | Estado 41.1 |
+|---|---|
+| CA01 | Vigente para disponibilização/download CNAB-750 e CNAB-150; confirmação real registrada pelo responsável. |
+| CA02 | Reorientado: a apresentação na tabela vigora; o bloco histórico de dados do card foi supersedido. |
+| REQ-01 | Vigente quanto à consulta e tabela, com Situação substituindo Sequencial. |
+| REQ-02 | Supersedido: título e detalhes do card não integram a interface aprovada. |
+| DEC-04 | Supersedido: não há card oculto ou ativo após seleção. |
+| DEC-05 | Vigente quanto ao download na coluna Arquivo. |
+| UI-04 | Vigente apenas para seleção, destaque e persistência relevantes à tabela; não exige card. |
+| UI-05 | Supersedido quanto à rolagem até card. |
+| DF-05, DF-06 | Adequados: estados da tabela prevalecem; card não é criado ou atualizado. |
+
+### Alterações editoriais produzidas
+
+Foi criada a especificação revisada em Markdown institucional, preservada como
+fallback seguro ao não haver edição automática segura do DOCX.
