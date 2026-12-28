@@ -1,61 +1,52 @@
-# Proposta de evolução dos agents e skills — STRY00144093
+# Solicitação de validação backend — STRY00144093
 
-## Avaliação
+## Objetivo
 
-Configuração efetivamente instalada:
+Confirmar os contratos efetivos necessários para encerrar a descrição funcional da
+HU sem presumir respostas internas do backend.
 
-- Existe o agent `feature-reviewer`;
-- Não existe o agent `requirements-analyst`;
-- Existem skills de análise de HU, revisão de aceite e integração HTTP;
-- Existe skill `backend-contract-analysis`, aplicada nesta etapa somente para
-  análise documental do contrato; não foi criada implementação.
+## Evidência atual conhecida
 
-## Lacunas identificadas
+- Evidência histórica: consulta sem autenticação alcançou o backend DES e respondeu HTTP 403.
+- Evidência histórica: preflight OPTIONS para `http://localhost:4200` respondeu 200.
+- Sessão autenticada não estava disponível ao agente nas execuções anteriores.
+- **Confirmação negocial técnica do responsável:** integração real em DES foi validada
+  com usuário autorizado, HTTP 200, JSON com registros e downloads CNAB-750/CNAB-150.
+- Os artefatos sanitizados dessas execuções não foram anexados; o agente não verificou
+  diretamente as respostas nem os downloads.
 
-1. Falta uma configuração específica de análise/evolução funcional baseada em
-   requisitos e implementação.
-2. Não existe um gate reutilizável que consolide aceite negocial, A5 técnico e A6 real
-   em estados separados.
-3. Não existe fluxo institucional padronizado para revisar DOCX sem alterar código.
-4. O `feature-reviewer` está orientado a pareceres de revisão, mas não ao encerramento
-   documental, rastreabilidade entre DOCX/código/testes e solicitação ao backend.
+## Confirmações solicitadas
 
-## Proposta recomendada
+| ID | Pergunta | Motivo |
+|---|---|---|
+| BR-01 | Qual é o formato efetivo de `dataHoraProcessamento`? | Confirmar se é ISO, data/hora separada ou outro formato. |
+| BR-02 | `dataHoraSituacao` contém apenas hora ou também data? | Confirmar a regra atual e os valores nulos. |
+| BR-03 | Qual é a nulabilidade real dos campos `nomeArquivo`, `tipoArquivo`, `situacao`, `dataHoraProcessamento`, `dataHoraSituacao`, `convenio` e `sequencial`? | Confirmar validação e apresentação de indisponíveis. |
+| BR-04 | `tipoArquivo` identifica CNAB-750/CNAB-150 de forma inequívoca? | Confirmar Tipo de Remessa sem mapeamento artificial. |
+| BR-05 | Há registros efetivos CNAB-150 disponíveis em ambiente autorizado? | Validar CA01 para os dois formatos. |
+| BR-06 | O download por ID retorna Blob binário e `Content-Disposition` válido? | Confirmar nome do arquivo e acionamento. |
+| BR-07 | Qual é o nome do arquivo efetivamente utilizado para CNAB-750 e CNAB-150? | Confirmar fallback e segurança do nome. |
+| BR-08 | Quais respostas são usadas para arquivo inexistente, 404, 400, 403 e 500? | Confirmar mensagens e estados frontend. |
+| BR-09 | Existe requisito de origem/CORS ou credenciais adicionais além do contexto de autenticação do host? | Confirmar o transporte já alinhado ao fluxo de Remessas. |
+| BR-10 | O perfil `ACC_MATRIZ` é suficiente no backend real? | Confirmar autorização ponta a ponta. |
+| BR-11 | Qual é a relação entre data de movimento e data de processamento usada no filtro? | Confirmar a data efetivamente usada pela consulta. |
+| BR-12 | O campo `situacao` é retornado por consolidado e qual é o tipo efetivo? | Confirmar a coluna Situação aprovada. |
+| BR-13 | Os downloads CNAB-750 e CNAB-150 são disponibilizados pelo mesmo endpoint por ID, e o backend aplica `Content-Disposition`? | Validar os dois formatos confirmados pelo responsável e consolidar a resposta binária efetiva. |
 
-Criar uma skill reutilizável para outras funcionalidades do SIACC:
+## Observações de consolidação 41.1
 
-- nome sugerido: `feature-closure`;
-- finalidade: conferir gate A4, A5, A6, incrementos, requisitos, evidências, pendências
-  materiais e documentos institucionais;
-- restrição: somente leitura de código e edição exclusiva de documentos em
-  `docs/work-items/`;
-- saída: matriz de rastreabilidade, parecer de encerramento, solicitações ao backend
-  e registro de aprovações.
+- A coluna funcionalmente aprovada é **Situação**.
+- Sequencial não precisa ser exibido na interface atual.
+- O Card Retorno Consolidado não será apresentado.
+- A integração autenticada e os downloads dos dois formatos foram confirmados pelo
+  responsável, sem evidência anexada para auditoria independente.
+- As questões permanecem necessárias para confirmação documental do contrato efetivo,
+  serialização, nulabilidade, CORS, nomes de arquivo e respostas de erro.
 
-Criar ou alinhar um agent `requirements-analyst` reutilizável:
+## Divergências do frontend ainda não resolvidas
 
-- leitura da HU vigente e histórico;
-- extração de atores, campos, estados e critérios;
-- confronto com o DOCX institucional;
-- distinção entre requisito aprovado, divergência e confirmação backend;
-- pare em A1; não edita código.
-
-## Arquivos que deveriam ser alterados
-
-- `.github/agents/feature-reviewer.agent.md`;
-- criação de `.github/agents/requirements-analyst.agent.md`;
-- criação de `.github/skills/feature-closure/SKILL.md`;
-- instruções ou templates para fechamento institucional em `docs/context/`;
-- template reutilizável para matriz de encerramento em `docs/templates/`.
-
-## Impactos
-
-- Positivo: reduz divergências entre documentação, código e gates;
-- Positivo: separa explicitamente aceite técnico, aceite negocial e integração real;
-- Positivo: torna a revisão de DOCX rastreável e reutilizável;
-- Risco: exigirá aprovação da equipe SIACC antes de alterar agentes ou skills;
-- Risco: a consolidação não substitui evidências reais de backend ou Sonar.
-
-## Decisão nesta atividade
-
-Nenhum agent ou skill foi alterado. A proposta é exclusivamente documental.
+- Não há divergência vigente para o Card Retorno Consolidado: foi removido por decisão
+  negocial aprovada.
+- Não há divergência vigente para Sequencial: a substituição pela coluna Situação foi aprovada.
+- Persistem como investigações contratuais: serialização real, nulabilidade, nomes de
+  arquivo, `Content-Disposition`, CORS e respostas de erro.
