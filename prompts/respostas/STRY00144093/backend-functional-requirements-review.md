@@ -75,7 +75,7 @@ O projeto possui suporte geral a CNAB-150:
 - método `ArquivoService.verificaArquivoRetornoConsolidado` com seleção por tipo;
 - teste unitário de localização de arquivo CNAB-150.
 
-Porém, o fluxo consolidado atual não gera CNAB-150:
+Na versão investigada originalmente, o fluxo consolidado não gera CNAB-150:
 
 - `GeradorArquivoConsolidado` usa o diretório CNAB-750;
 - `TipoArquivoRemessa.CNAB_750` é passado ao gravador;
@@ -84,6 +84,8 @@ Porém, o fluxo consolidado atual não gera CNAB-150:
 - o conteúdo reconstruído valida linhas fixas de 750 caracteres.
 
 Consequentemente, não é possível comprovar pelo código deste commit que consolidados CNAB-150 sejam gerados e reconstruídos para download. A confirmação real pelo responsável demonstra que um registro CNAB-150 foi baixado em DES, mas os artefatos não estão disponíveis e não foi possível reconciliar essa execução com este commit.
+
+**Retificação da Atividade 42.1:** foram encontrados ramos locais posteriores `origin/develop` e `origin/batch-consolidado` em que o download consolidado deixa de usar o reconstrutor 750 e passa a unir o conteúdo persistido dos itens. Essa implementação poderia ser compatível com CNAB-150, mas não é possível comprovar que seja a versão implantada em DES. Os detalhes estão no [backend-contract-reconciliation-report.md](/c:/desenvolvimento/ssh/SIACC-pixautomatico-frontend/docs/work-items/STRY00144093/backend-contract-reconciliation-report.md).
 
 ### BR-06 — Resposta de download
 
