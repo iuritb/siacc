@@ -8,6 +8,14 @@
 - Branch atual não foi alterada;
 - Nenhuma geração batch, escrita em banco, commit, push ou operação de publicação foi executada.
 
+Complementação da Atividade 42.1:
+
+- não foi possível identificar o commit/artefato implantado em DES;
+- o commit original `53584c8` trouxe reconstrutor exclusivo para CNAB-750;
+- ramos locais posteriores `origin/develop` e `origin/batch-consolidado` substituem esse reconstrutor por união das linhas persistidas;
+- essa versão posterior não prova que seja a implantação de DES;
+- o mesmo contrato temporal foi conciliado como `dataHoraProcessamento` JSON originado de `dataHoraGeracao`.
+
 ## 2. Recursos HTTP
 
 ### 2.1 Consulta
